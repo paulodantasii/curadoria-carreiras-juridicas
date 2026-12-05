@@ -1,15 +1,15 @@
-Verificação: 2026-12-04T04:57:01.460150+00:00
-Links novos encontrados: 200
-  Scraping: 85
-  Alertas:  115
-Removidos da base: 201
-Total na base: 1438
+Verificação: 2026-12-05T12:53:18.518985+00:00
+Links novos encontrados: 235
+  Scraping: 115
+  Alertas:  120
+Removidos da base: 277
+Total na base: 1264
 ============================================================
 
 ── NEW (scraping) ──
 
-Concursos em Alegre - ES
-  https://www.acheconcursos.com.br/concurso-alegre-es
+Concursos em Belmonte - SC
+  https://www.acheconcursos.com.br/concurso-belmonte-sc
 
 Concursos em Campinas do Sul - RS
   https://www.acheconcursos.com.br/concurso-campinas-do-sul-rs
@@ -32,6 +32,12 @@ Concurso DPE-DF
 Concurso DPE-PB
   https://www.acheconcursos.com.br/concurso-dpe-pb
 
+Concursos em Duartina - SP
+  https://www.acheconcursos.com.br/concurso-duartina-sp
+
+Concursos em Duque de Caxias - RJ
+  https://www.acheconcursos.com.br/concurso-duque-de-caxias-rj
+
 Concursos em Glória do Goitá - PE
   https://www.acheconcursos.com.br/concurso-gloria-do-goita-pe
 
@@ -41,14 +47,23 @@ Concursos em Guarujá - SP
 Concursos em Guarulhos - SP
   https://www.acheconcursos.com.br/concurso-guarulhos-sp
 
+Concursos em Ibicoara - BA
+  https://www.acheconcursos.com.br/concurso-ibicoara-ba
+
 Concursos em Igaraçu do Tietê - SP
   https://www.acheconcursos.com.br/concurso-igaracu-do-tiete-sp
+
+Concursos em Imbuia - SC
+  https://www.acheconcursos.com.br/concurso-imbuia-sc
 
 Concursos em Jardim - MS
   https://www.acheconcursos.com.br/concurso-jardim-ms
 
 Concursos em Martinópole - CE
   https://www.acheconcursos.com.br/concurso-martinopole-ce
+
+Concursos em Mesópolis - SP
+  https://www.acheconcursos.com.br/concurso-mesopolis-sp
 
 Concursos em Monte Mor - SP
   https://www.acheconcursos.com.br/concurso-monte-mor-sp
@@ -74,8 +89,14 @@ Concursos em Patis - MG
 Concursos em Piacatu - SP
   https://www.acheconcursos.com.br/concurso-piacatu-sp
 
+Concursos em Pirangi - SP
+  https://www.acheconcursos.com.br/concurso-pirangi-sp
+
 Concurso PM-PB
   https://www.acheconcursos.com.br/concurso-pm-pb
+
+Concursos em Reserva - PR
+  https://www.acheconcursos.com.br/concurso-reserva-pr
 
 Concursos em Rio Branco - MT
   https://www.acheconcursos.com.br/concurso-rio-branco-mt
@@ -86,17 +107,26 @@ Concursos em Salto do Lontra - PR
 Concursos em Santana do Acaraú - CE
   https://www.acheconcursos.com.br/concurso-santana-do-acarau-ce
 
+Concursos em Santo Antônio do Descoberto - GO
+  https://www.acheconcursos.com.br/concurso-santo-antonio-do-descoberto-go
+
 Concursos em São José de Ribamar - MA
   https://www.acheconcursos.com.br/concurso-sao-jose-de-ribamar-ma
 
 Concursos em Senador Pompeu - CE
   https://www.acheconcursos.com.br/concurso-senador-pompeu-ce
 
+Concursos em Taiúva - SP
+  https://www.acheconcursos.com.br/concurso-taiuva-sp
+
 Concursos em Tapes - RS
   https://www.acheconcursos.com.br/concurso-tapes-rs
 
 Concursos em Três Arroios - RS
   https://www.acheconcursos.com.br/concurso-tres-arroios-rs
+
+Concursos em Tupã - SP
+  https://www.acheconcursos.com.br/concurso-tupa-sp
 
 Concurso UFOP
   https://www.acheconcursos.com.br/concurso-ufop
@@ -113,11 +143,17 @@ Concurso UFRGS
 Concurso UNIR
   https://www.acheconcursos.com.br/concurso-unir
 
-Concursos em Vazante - MG
-  https://www.acheconcursos.com.br/concurso-vazante-mg
-
 Concursos em Vera Cruz - SP
   https://www.acheconcursos.com.br/concurso-vera-cruz-sp
+
+Concursos em Vila Flores - RS
+  https://www.acheconcursos.com.br/concurso-vila-flores-rs
+
+Câmara de Simões Filho-BA abre concurso com 33 vagas
+  https://www.acheconcursos.com.br/concursos-bahia/camara-de-simoes-filho-ba-abre-concurso-33-vagas-95118
+
+Prefeitura de Ibicoara-BA abre mais de 400 vagas de até R$ 3,5 mil
+  https://www.acheconcursos.com.br/concursos-bahia/prefeitura-de-ibicoara-ba-abre-mais-de-400-vagas-de-ate-r-3-5-mil-95126
 
 Prefeitura de Martinópole-CE abre 49 vagas de até R$ 15 mil
   https://www.acheconcursos.com.br/concursos-ceara/prefeitura-de-martinopole-ce-abre-49-vagas-15-mil-95054
@@ -134,11 +170,17 @@ IGESDF abre quatro editais de até R$ 5.886
 Concurso IFG: Sai edital 02/2026 com 63 vagas para professores
   https://www.acheconcursos.com.br/concursos-goias/edital-ifg-02-2026-concurso-63-vagas-95089
 
+Prefeitura de Abadia de Goiás-GO abre quase 700 vagas via processo seletivo
+  https://www.acheconcursos.com.br/concursos-goias/prefeitura-de-abadia-de-goias-go-700-vagas-95129
+
 Prefeitura de Campos Belos-GO lança edital com 150 vagas
   https://www.acheconcursos.com.br/concursos-goias/prefeitura-de-campos-belos-go-lanca-edital-150-vagas-95086
 
 Prefeitura de Ceres-GO: Sai edital com 31 vagas via processo seletivo
   https://www.acheconcursos.com.br/concursos-goias/prefeitura-de-ceres-go-sai-edital-com-31-vagas-via-processo-seletivo-95080
+
+Prefeitura de Leopoldo de Bulhões-GO abre 141 vagas via processo seletivo
+  https://www.acheconcursos.com.br/concursos-goias/prefeitura-de-leopoldo-de-bulhoes-go-abre-141-vagas-via-processo-seletivo-95128
 
 Prefeitura de Santo Antônio do Descoberto-GO abre quase 400 vagas via processo seletivo
   https://www.acheconcursos.com.br/concursos-goias/prefeitura-de-santo-antonio-do-descoberto-go-400-vagas-95120
@@ -146,8 +188,14 @@ Prefeitura de Santo Antônio do Descoberto-GO abre quase 400 vagas via processo 
 Prefeitura de São José de Ribamar-MA abre 1.014 vagas via edital 02/2026
   https://www.acheconcursos.com.br/concursos-maranhao/prefeitura-de-sao-jose-de-ribamar-ma-abre-1-014-vagas-via-edital-02-2026-95114
 
+Edital Laguna Carapã-MS 2026: Prefeitura abre 43 vagas em processo seletivo
+  https://www.acheconcursos.com.br/concursos-mato-grosso-do-sul/edital-laguna-carapa-ms-2026-prefeitura-abre-43-vagas-em-processo-seletivo-95158
+
 Prefeitura de Novo São Joaquim-MT 2026: Sai edital com vagas de R$ 12 mil
   https://www.acheconcursos.com.br/concursos-mato-grosso/concurso-prefeitura-de-novo-sao-joaquim-mt-2026-sai-edital-com-vagas-de-r-12-mil-94181
+
+Prefeitura de Guiratinga-MT lança dois editais e paga até R$ 9.578
+  https://www.acheconcursos.com.br/concursos-mato-grosso/prefeitura-de-guiratinga-mt-lanca-dois-editais-e-paga-ate-r-9-578-95159
 
 Câmara de Pedra do Indaiá-MG abre concurso para 3 cargos
   https://www.acheconcursos.com.br/concursos-minas-gerais/camara-de-pedra-do-indaia-mg-concurso-95092
@@ -164,6 +212,9 @@ Prefeitura de Patis-MG 2026: Sai edital com 154 vagas
 Pimenta-MG abre mais de 100 vagas via processo seletivo
   https://www.acheconcursos.com.br/concursos-minas-gerais/pimenta-mg-abre-mais-de-100-vagas-95113
 
+Prefeitura de Cambuí-MG abre vagas de R$ 7,8 mil via concurso público
+  https://www.acheconcursos.com.br/concursos-minas-gerais/prefeitura-de-cambui-mg-abre-vagas-7-8-mil-concurso-95124
+
 Prefeitura de Vazante-MG: Sai edital com 816 vagas
   https://www.acheconcursos.com.br/concursos-minas-gerais/processo-seletivo-prefeitura-de-vazante-mg-2026-sai-edital-95112
 
@@ -173,17 +224,35 @@ Concurso Santa Luzia-PB 2026: Edital abre mais de 100 vagas
 Concurso Câmara de Paranaguá-PR lança edital com 20 vagas imediatas
   https://www.acheconcursos.com.br/concursos-parana/concurso-camara-de-paranagua-pr-edital-com-20-vagas-95062
 
+Concurso da Prefeitura de Pinhais-PR 2026: Saem três editais com 47 vagas
+  https://www.acheconcursos.com.br/concursos-parana/concurso-da-prefeitura-de-pinhais-pr-2026-saem-tres-editais-com-47-vagas-95162
+
 Edital Doutor Ulysses-PR 2026: Prefeitura abre 69 vagas via PSS
   https://www.acheconcursos.com.br/concursos-parana/edital-doutor-ulysses-pr-2026-prefeitura-abre-69-vagas-95102
 
+Laguna Carapã-PR abre processo seletivo com 43 vagas
+  https://www.acheconcursos.com.br/concursos-parana/laguna-carapa-pr-abre-processo-seletivo-43-vagas-95156
+
+Prefeitura de Reserva-PR lança edital com 37 vagas via processo seletivo
+  https://www.acheconcursos.com.br/concursos-parana/prefeitura-de-reserva-pr-lanca-edital-com-37-vagas-95157
+
 Prefeitura de Salto do Lontra-PR abre concurso com vagas na Saúde
   https://www.acheconcursos.com.br/concursos-parana/prefeitura-de-salto-do-lontra-pr-abre-concurso-saude-95063
+
+Processo Seletivo de Abatiá-PR: Prefeitura abre vagas de até R$ 4.689
+  https://www.acheconcursos.com.br/concursos-parana/processo-seletivo-de-abatia-pr-prefeitura-abre-vagas-4-689-95150
 
 Concurso Glória de Goitá-PE 2026 abre vagas para Guarda Municipal
   https://www.acheconcursos.com.br/concursos-pernambuco/concurso-gloria-de-goita-pe-2026-vagas-guarda-municipal-95107
 
 Concurso Parnaíba-PI 2026: Sai edital para Guarda Municipal
   https://www.acheconcursos.com.br/concursos-piaui/concurso-parnaiba-pi-2026-sai-edital-guarda-municipal-95071
+
+UFDPar-PI abre concurso para Professores com vagas de até R$ 13,7 mil
+  https://www.acheconcursos.com.br/concursos-piaui/ufdpar-pi-abre-concurso-para-professores-95122
+
+Edital Duque de Caxias-RJ 2026 abre 1.350 vagas na educação
+  https://www.acheconcursos.com.br/concursos-rio-de-janeiro/edital-duque-de-caxias-rj-2026-abre-1350-vagas-na-educacao-95145
 
 UNIRIO abre vaga para Professor Substituto via edital 247/2026
   https://www.acheconcursos.com.br/concursos-rio-de-janeiro/unirio-abre-vaga-para-professor-edital-247-2026-95060
@@ -200,6 +269,12 @@ Concurso Prefeitura de Tapes-RS 2026: Sai edital com 17 vagas
 Cotiporã-RS abre processo seletivo na área da Saúde
   https://www.acheconcursos.com.br/concursos-rio-grande-do-sul/cotipora-rs-abre-processo-seletivo-area-da-saude-95088
 
+Prefeitura de Vila Flores-RS abre concurso público; veja edital
+  https://www.acheconcursos.com.br/concursos-rio-grande-do-sul/prefeitura-de-vila-flores-rs-abre-concurso-publico--edital-95121
+
+Edital Colorado do Oeste-RO: Prefeitura abre 20 vagas via processo seletivo
+  https://www.acheconcursos.com.br/concursos-rondonia/edital-colorado-do-oeste-ro-prefeitura-abre-20-vagas-95119
+
 Processo Seletivo UNIR-RO: Edital 04/2026 abre vagas para professor
   https://www.acheconcursos.com.br/concursos-rondonia/processo-seletivo-unir-ro-edital-04-2026-vagas-professores-95059
 
@@ -209,14 +284,29 @@ Concurso Prefeitura de Major Gercino-SC 2026 é aberto; veja edital
 Concurso de Itapema-SC 2026: Prefeitura abre 75 vagas imediatas
   https://www.acheconcursos.com.br/concursos-santa-catarina/concurso-de-itapema-sc-2026-prefeitura-abre-vagas-95099
 
+Concurso Imbuia-SC 2026: Prefeitura abre 11 vagas e salários de até R$ 7,3 mil
+  https://www.acheconcursos.com.br/concursos-santa-catarina/concurso-imbuia-sc-2026-prefeitura-abre-11-vagas-7-3-mil-95155
+
+Concurso Prefeitura de Belmonte-SC 2026: veja edital
+  https://www.acheconcursos.com.br/concursos-santa-catarina/concurso-prefeitura-de-belmonte-sc-2026-95142
+
 Passos Maia-SC tem edital publicado para vários cargos; salários chegam a R$ 20,5 mil
   https://www.acheconcursos.com.br/concursos-santa-catarina/passos-maia-sc-edital-publicado-varios-cargos-20-5-mil-95052
 
 Prefeitura de Porto Belo-SC abre vagas de até R$ 7.746
   https://www.acheconcursos.com.br/concursos-santa-catarina/prefeitura-de-porto-belo-sc-abre-vagas-de-7-746-95064
 
+Processo Seletivo Lages-SC 2026: Prefeitura abre vagas de até R$ 21,4 mil
+  https://www.acheconcursos.com.br/concursos-santa-catarina/processo-seletivo-lages-sc-2026-prefeitura-abre-vagas-de-ate-r-21-4-mil-95160
+
 Câmara de Osasco-SP abre concurso para 5 cargos de até R$ 14 mil
   https://www.acheconcursos.com.br/concursos-sao-paulo/camara-de-osasco-sp-abre-concurso-5-cargos-95110
+
+Concurso Charqueada-SP 2026: Sai edital para Guarda Civil Municipal
+  https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-charqueada-sp-edital-para-guarda-civil-municipal-95127
+
+Concurso em Águas de Lindóia-SP abre vagas de nível fundamental
+  https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-em-aguas-de-lindoia-sp-sabf-abre-vagas-de-nivel-fundamental-95148
 
 Concurso Monte Mor-SP 2026 abre 20 vagas na Guarda Municipal
   https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-monte-mor-sp--20-vagas-guarda-municipal-95087
@@ -230,6 +320,24 @@ Concurso Prefeitura de Guarulhos-SP 2026/2027: Sai edital para cargos de nível 
 Concurso Prefeitura de Piacatu-SP 2026: sai edital com duas vagas
   https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-prefeitura-de-piacatu-sp-2026-edital-95093
 
+Concurso Prefeitura de Pirangi-SP 2026: Sai Edital
+  https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-prefeitura-de-pirangi-sp-2026-95135
+
+Concurso Prefeitura Duartina-SP 2026: Saem 3 editais
+  https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-prefeitura-duartina-sp-2026-saem-3-editais-95117
+
+Concurso Prefeitura Mesópolis-SP 2026: Edital tem 52 vagas de até R$ 5,1 mil
+  https://www.acheconcursos.com.br/concursos-sao-paulo/concurso-prefeitura-mesopolis-sp-2026-52-vagas-95125
+
+Processo seletivo Prefeitura de Lavrinhas-SP 2026; veja edital
+  https://www.acheconcursos.com.br/concursos-sao-paulo/processo-seletivo-prefeitura-de-lavrinhas-sp-2026-veja-edital-95161
+
+Tupã-SP lança edital com vagas na área da Educação
+  https://www.acheconcursos.com.br/concursos-sao-paulo/tupa-sp-lanca-edital-com-vagas-educacao-95154
+
+Prefeitura de Rosário do Catete-SE abre 67 vagas; veja edital
+  https://www.acheconcursos.com.br/concursos-sergipe/prefeitura-de-rosario-do-catete-67-vagas-edital-95130
+
 Concurso CRM-AC 2027 forma comissão para novo edital
   https://www.acheconcursos.com.br/noticias/concurso-crm-ac-2027-forma-comissao-para-novo-edital-95072
 
@@ -239,604 +347,611 @@ Concurso PRF: documento cita previsão de 13 mil vagas; entenda
 Concurso TRT-PR 2027: Com 239 cargos vagos, órgão cria grupo de trabalho para novo edital
   https://www.acheconcursos.com.br/noticias/concurso-trt-pr-2027-com-239-cargos-vagos-orgao-cria-grupo-de-trabalho-para-novo-edital-95097
 
-Câmara de Petrolina - PE abre concurso público com salários de até R$ 8.561,42
-  https://www.pciconcursos.com.br/noticias/camara-de-petrolina-pe-abre-concurso-publico-com-salarios-de-ate-8561
+Concursos Federais: MP cria 2,1 mil cargos na PF, PRF e Depen
+  https://www.acheconcursos.com.br/noticias/concursos-federais-mp-cria-2-1-mil-cargos-na-pf-prf-e-depen-95143
 
-Coren - SP abre concurso com 76 vagas e salários de até R$ 10.692,00
-  https://www.pciconcursos.com.br/noticias/coren-sp-abre-concurso-com-76-vagas-e-salarios-de-ate-10692
-
-Prefeitura de Barra do Garças - MT abre concurso público com vagas na educação
-  https://www.pciconcursos.com.br/noticias/prefeitura-de-barra-do-garcas-mt-abre-concurso-publico-com-vagas-na-educacao
-
-Prefeitura de Praia Grande - SP abre concurso público para diversos cargos
-  https://www.pciconcursos.com.br/noticias/prefeitura-de-praia-grande-sp-abre-concurso-publico-para-diversos-cargos
-
-Prefeitura de Praia Grande - SP abre concurso público para professores
-  https://www.pciconcursos.com.br/noticias/prefeitura-de-praia-grande-sp-abre-concurso-publico-para-professores
-
-Prefeitura de São João de Meriti - RJ abre concurso público para professores
-  https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-joao-de-meriti-rj-abre-concurso-publico-para-professores
-
-Prefeitura de São Mateus do Maranhão - MA abre três concursos públicos com diversas vagas
-  https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-mateus-do-maranhao-ma-abre-tres-concursos-publicos-com-diversas-vagas
-
-Prefeitura de São Miguel dos Milagres - AL abre concurso com 232 vagas e salários de até R$ 10 mil
-  https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-miguel-dos-milagres-al-abre-concurso-com-232-vagas-e-salarios-de-ate-10-mil
+Fundação José Augusto-RN tem comissão formada para concurso
+  https://www.acheconcursos.com.br/noticias/fundacao-jose-augusto-rn-tem-comissao-formada-para-concurso-95077
 
 ── NEW (Google Alerts) ──
 
 Term:    seletivo concurso advogado
-Title:   Edital Colorado do Oeste-RO: Prefeitura abre 20 vagas via processo <b>seletivo</b>
-URL:     https://www.acheconcursos.com.br/concursos-rondonia/edital-colorado-do-oeste-ro-prefeitura-abre-20-vagas-95119
+Title:   Edital Codajás-AM 2026: Prefeitura abre 120 vagas via processo <b>seletivo</b> - Ache Concursos
+URL:     https://www.acheconcursos.com.br/concursos-amazonas/edital-codajas-am-2026-prefeitura-abre-120-vagas-95147
 Snippet: 
 
-Term:    seletivo concurso analista juridico
-Title:   Câmara de Simões Filho-BA abre <b>concurso</b> com 33 vagas
-URL:     https://www.acheconcursos.com.br/concursos-bahia/camara-de-simoes-filho-ba-abre-concurso-33-vagas-95118
+Term:    seletivo concurso advogado
+Title:   <b>Concurso</b> Prefeitura de Santa Teresa-ES 2026: Edital abre quase 360 vagas
+URL:     https://www.acheconcursos.com.br/concursos-espirito-santo/concurso-prefeitura-de-santa-teresa-es-2026-360-vagas-95132
 Snippet: 
 
-Term:    seletivo concurso assessor juridico
-Title:   Fundação José Augusto-RN tem comissão formada para <b>concurso</b>
-URL:     https://www.acheconcursos.com.br/noticias/fundacao-jose-augusto-rn-tem-comissao-formada-para-concurso-95077
+Term:    seletivo concurso advogado
+Title:   <b>Concurso</b> Passa-Quatro-MG 2027: Prefeitura abre 101 vagas de até R$ 16.524
+URL:     https://www.acheconcursos.com.br/concursos-minas-gerais/concurso-passa-quatro-mg-2027-prefeitura-101-vagas-16-524-95123
 Snippet: 
 
-Term:    seletivo concurso direito
-Title:   Universidades e institutos do país reúnem 537 vagas em editais abertos e previstos
-URL:     https://agenciasertao.com/concursos/noticias/universidades-institutos-federais-vagas-editais/
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   Fátima nomeia <b>procurador</b>-geral do Ministério Público de Contas para biênio 2027/28
-URL:     https://www.blogdobg.com.br/fatima-nomeia-procurador-geral-do-ministerio-publico-de-contas-para-bienio-2027-28/
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   Publicação da lista de inscritos no <b>concurso</b> do TJPB marca edição histórica do Diário da Justiça
-URL:     https://www.tjpb.jus.br/-/publicação-da-lista-de-inscritos-no-concurso-do-tjpb-marca-edição-histórica-do-diário-da-justiça
-Snippet: 
-
-Term:    seletivo concurso tecnico juridico
-Title:   Concursos e <b>seletivos</b> oferecem mais de 900 vagas em MT - Gazeta Digital
-URL:     https://www.gazetadigital.com.br/editorias/economia/central-de-emprego/concursos-e-seletivos-oferecem-mais-de-900-vagas-em-mt/866919
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   Seduc-SP - <b>Concurso</b> Público oferece 5.000 vagas para professores de Ensino ...
-URL:     https://www.pciconcursos.com.br/noticias/seduc-sp-concurso-publico-oferece-5000-vagas-para-professores-de-ensino-fundamental-e-medio
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   <b>CONCURSO</b> PÚBLICO: Humaitá abre seleção com 116 vagas e salários de até R$ 6,2 mil
-URL:     https://rondoniaovivo.com/noticia/concursos/2026/12/03/concurso-publico-humaita-abre-selecao-com-116-vagas-e-salarios-de-ate-r-62-mil.html
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   Prefeitura de Perdigão, em Minas Gerais, lança edital de <b>seletivo</b> - Concursos no Brasil
-URL:     https://concursosnobrasil.com/concursos/mg/2026/12/03/prefeitura-de-perdigao-em-minas-gerais-lanca-edital-de-seletivo/
-Snippet: 
-
-Term:    seletivo concurso tecnico juridico
-Title:   RN abre <b>concurso</b> para Defensor Público Substituto com salário de R$ 32.379,22
-URL:     https://www.pciconcursos.com.br/noticias/defensoria-publica-do-rio-grande-do-norte-rn-abre-concurso-para-defensor-publico-substituto-com-salario-de-32379
+Term:    seletivo concurso advogado
+Title:   Edital Taiúva-SP 2026: Prefeitura abre novos concursos
+URL:     https://www.acheconcursos.com.br/concursos-sao-paulo/edital-taiuva-sp-2026-prefeitura-abre-novos-concursos-95115
 Snippet: 
 
 Term:    seletivo concurso residencia juridica
 Title:   Cem jovens da Fundação CASA se preparam para participar dos processos <b>seletivos</b> das ...
-URL:     https://rbtv.com.br/noticia/38538/cem-jovens-da-fundacao-casa-se-preparam-para-participar-dos-processos-seletivos-das-etecs-e-fatecs-em-2027
+URL:     https://tvcbrasil.com.br/noticia/45868/cem-jovens-da-fundacao-casa-se-preparam-para-participar-dos-processos-seletivos-das-etecs-e-fatecs-em-2027
+Snippet: 
+
+Term:    seletivo concurso tecnico juridico
+Title:   Prefeitura de Abatiá - PR abre seleção com 9 vagas e salários de até R$ 4.689,33
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-abatia-pr-abre-selecao-com-9-vagas-e-salarios-de-ate-4689
 Snippet: 
 
 Term:    seletivo concurso direito
-Title:   Engenheiro Coelho (SP) abre <b>concurso</b> público com 82 vagas
-URL:     https://concursosnobrasil.com/concursos/sp/2026/12/03/engenheiro-coelho-sp-abre-concurso-publico-com-82-vagas/
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   <b>Concurso</b> TJ BA Juiz: banca divulgada
-URL:     https://www.monsterconcursos.com.br/blog/concurso-tj-ba-ba-2026-p17432
-Snippet: 
-
-Term:    seletivo concurso tecnico juridico
-Title:   Concursos e <b>seletivos</b> oferecem mais de 900 vagas em MT - Folha 5
-URL:     https://www.folha5.com.br/concursos/concursos-e-seletivos-oferecem-mais-de-900-vagas-em-mt/19447
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   IFSP seleciona servidores para compor bancas examinadoras de <b>concurso</b> público
-URL:     https://www.ifsp.edu.br/index.php/component/content/article/111-ultimas-noticias-servidores/6291-ifsp-seleciona-servidores-para-compor-bancas-examinadoras-de-concurso-publico
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   Prefeitura de Nova Bandeirantes abre processo <b>seletivo</b> com 189 vagas e salários de até R$ 4,9 mil
-URL:     https://rdmonline.com.br/prefeitura-de-nova-bandeirantes-abre-processo-seletivo-com-189-vagas-e-salarios-de-ate-r-49-mil/
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   Prefeitura de Ibicoara - BA abre seleção com 407 vagas para diversos cargos
-URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-ibicoara-ba-abre-selecao-com-407-vagas-para-diversos-cargos
+Title:   TJ PR Juiz: resultado homologado - Monster Concursos
+URL:     https://www.monsterconcursos.com.br/blog/concurso-tj-pr-pr-2026-p17566
 Snippet: 
 
 Term:    seletivo concurso estagio de pos graduacao direito
-Title:   MPPE abre seleção de residência com vagas para Caruaru e região | Blog do Bruno Muniz
-URL:     https://www.blogdobrunomuniz.com.br/2026/12/mppe-abre-selecao-de-residencia-com.html
+Title:   <b>Estágio</b> na Justiça Eleitoral paga R$ 2 mil mais transporte e aceita inscrições até 10 de dezembro
+URL:     https://tribunaonline.com.br/variedades/estagio-na-justica-eleitoral-paga-r-2-mil-mais-transporte-e-aceita-inscricoes-ate-10-de-dezembro/
 Snippet: 
 
-Term:    seletivo concurso tecnico juridico
-Title:   FAHECE, em Santa Catarina, divulga 10 editais de <b>seletivo</b> - Concursos no Brasil
-URL:     https://concursosnobrasil.com/concursos/sc/2026/12/03/fahece-em-santa-catarina-divulga-10-editais-de-seletivo/
+Term:    seletivo concurso consultor legislativo
+Title:   Alfenas: processo <b>seletivo</b> fecha com 90 vagas - Monster Concursos
+URL:     https://www.monsterconcursos.com.br/blog/concurso-prefeitura-de-alfenas-mg-2026-5864
 Snippet: 
 
 Term:    seletivo concurso advogado
-Title:   Processo <b>Seletivo</b> 2027: Campus Ribeirão das Neves divulga datas de heteroidentificação ... - IFMG
-URL:     https://www.ifmg.edu.br/ribeiraodasneves/noticias/processo-seletivo-2027-campus-ribeirao-das-neves-divulga-datas-de-heteroidentificacao-e-matricula-para-cursos-tecnicos
+Title:   Berço da colonização italiana em SC abre seleção com salário de até R$ 15,7 mil - 4oito
+URL:     https://www.4oito.com.br/noticia/berco-da-colonizacao-italiana-em-sc-abre-selecao-com-salario-de-ate-r-15-7-mil-90344
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   ÁUDIO: PGE-BA abre inscrições para seleção emergencial de estagiários de <b>pós</b> ...
+URL:     https://www.ba.gov.br/comunicacao/noticias/2026-12/386266/audio-pge-ba-abre-inscricoes-para-selecao-emergencial-de-estagiarios-de-pos
+Snippet: 
+
+Term:    seletivo concurso tecnico juridico
+Title:   <b>Concurso</b> Público: 8 editais publicados nesta sexta-feira (4/12)
+URL:     https://blog.grancursosonline.com.br/concurso-publico-4-dezembro-2026/amp/
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   5ª Promotoria de Justiça de Umuarama abre inscrições para <b>estágio</b> em <b>Direito</b>
+URL:     https://umuarama.portaldacidade.com/noticias/cidade/5a-promotoria-de-justica-de-umuarama-abre-inscricoes-para-estagio-em-direito-3454
 Snippet: 
 
 Term:    seletivo concurso procurador
-Title:   Tribunal de Justiça empossa 36 juízes aprovados no 51º <b>Concurso</b> | AMAERJ
-URL:     https://amaerj.org.br/noticias/tribunal-de-justica-empossa-36-juizes-aprovados-no-51o-concurso/
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   Justiça do Maranhão suspende processo <b>seletivo</b> para 940 cargos na cidade de Rosário
-URL:     https://www.jornalimperatriz.com.br/noticia/justica-do-maranhao-suspende-processo-seletivo-para-940-cargos-na-cidade-de-rosario
+Title:   Prefeitura de Pirangi - SP abre <b>concurso</b> com 22 vagas e salários de até R$ 8.623,83
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-pirangi-sp-abre-concurso-com-22-vagas-e-salarios-de-ate-8623
 Snippet: 
 
 Term:    seletivo concurso analista juridico
-Title:   Edital verticalizado <b>concurso</b> Receita Federal: baixe grátis | Folha Dirigida - Qconcursos
-URL:     https://folha.qconcursos.com/n/concurso-receita-federal-edital-verticalizado
+Title:   <b>Concurso</b> Câmara de Paranaguá PR: 20 vagas; até R$ 10mil
+URL:     https://www.novaconcursos.com.br/portal/concursos/camara-de-paranagua-pr/
 Snippet: 
 
-Term:    seletivo concurso residencia juridica
-Title:   Prefeitura de Doutor Ulysses - PR abre processo <b>seletivo</b> com 69 vagas e salários de até R ...
-URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-doutor-ulysses-pr-abre-processo-seletivo-com-69-vagas-e-salarios-de-ate-11829
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   <b>Concurso</b> Público: 13 editais publicados em 3 de dezembro - Blog Gran Cursos Online
-URL:     https://blog.grancursosonline.com.br/concurso-publico-3-dezembro-2026/
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   Salvador prepara novo <b>concurso</b> para o Samu e seleção temporária para reforçar equipes
-URL:     https://www.bahianoticias.com.br/saude/noticia/33381-salvador-prepara-novo-concurso-para-o-samu-e-selecao-temporaria-para-reforcar-equipes-saiba-mais
-Snippet: 
-
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Mestrado em Ciências Farmacêuticas da UNEB, em Salvador, abre 20 vagas até 30/12
-URL:     https://agenciadecomunicacao.uneb.br/mestrado-em-ciencias-farmaceuticas-da-uneb-em-salvador-abre-20-vagas-ate-30-12/
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   Câmara Caruaru PE: banca escolhe organização - Monster Concursos
-URL:     https://www.monsterconcursos.com.br/blog/concurso-camara-caruaru-pe-pe-2026-p17480
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   FAUSCS - SP abre seleção com 58 vagas para programas de <b>residência</b> médica em ...
-URL:     https://www.pciconcursos.com.br/noticias/fauscs-sp-abre-selecao-com-58-vagas-para-programas-de-residencia-medica-em-diversas-especialidades
+Term:    seletivo concurso analista juridico
+Title:   Concursos Tribunais 2027: panorama atualizado de editais abertos, comissões e previsões
+URL:     https://ceisc.com.br/blog/post/concursos-tribunais-2027-panorama-atualizado-de-editais-abertos-comissoes-e-previsoes?category=undefined
 Snippet: 
 
 Term:    seletivo concurso assessor juridico
-Title:   Câmara de Osasco - SP abre <b>concurso</b> com salários de até R$ 14.060,34
-URL:     https://www.pciconcursos.com.br/noticias/camara-de-osasco-sp-abre-concurso-com-salarios-de-ate-14060
+Title:   Fundação José Augusto forma comissão para realização de <b>concurso</b> público no RN
+URL:     https://portaln10.com.br/concursos/concurso-fundacao-jose-augusto-rn-comissao-cargos-salarios-358497/
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   Santa Teresa (ES): <b>concurso</b> abre 356 vagas com salários de até R$ 7,2 mil
+URL:     https://noticias.meupreparatorio.com.br/concursos/santa-teresa-es-concurso-2026-356-vagas-inscricoes-09-12-a-14-01-2027
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   Provas para Download - PCI Concursos
+URL:     https://www.pciconcursos.com.br/provas/analista-judiciario-especializado-area-analise-de-sistemas-abrangente/99
 Snippet: 
 
 Term:    seletivo concurso direito
-Title:   <b>Concurso</b> Duartina (SP) abre 55 vagas em 32 cargos, com salários de até R$ 12,8 mil
-URL:     https://noticias.meupreparatorio.com.br/concursos/concurso-duartina-sp-2026-55-vagas-32-cargos-salarios-ate-r-12-mil-inscricoes-ate-08-01
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   Senador Pompeu: processo <b>seletivo</b> com 30 vagas - Monster Concursos
-URL:     https://www.monsterconcursos.com.br/blog/concurso-prefeitura-de-senador-pompeu-ce-2026
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   <b>Concurso</b> do Banco Central: Lula veta nível superior para Técnicos; veja justificativa
-URL:     https://www.acheconcursos.com.br/noticias/concurso-do-banco-central-lula-veta-nivel-superior-para-tecnicos-veja-justificativa-95104
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   Prefeitura de Senador Pompeu - CE abre seleção com 30 vagas e salários de até R$ 4.010,08
-URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-senador-pompeu-ce-abre-selecao-com-30-vagas-e-salarios-de-ate-4010
-Snippet: 
-
-Term:    seletivo concurso tecnico juridico
-Title:   Prefeitura de Itati RS retifica processo <b>seletivo</b> para cadastro reserva em funções temporárias
-URL:     https://folha.qconcursos.com/n/prefeitura-de-itati-rs-retifica-processo-seletivo-para-cadastro-reserva-em-funcoes-temporarias
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   PGE TO: edital já foi publicado; próximo previsto em 2027 - Monster Concursos
-URL:     https://www.monsterconcursos.com.br/blog/concurso-pge-to-to-2025
-Snippet: 
-
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Seleção de <b>estágio</b> do Ministério Público de Alagoas bate recorde e registra 2,5 mil inscrições - AL1
-URL:     https://al1.com.br/noticias/noticias/213580-selecao-de-estagio-do-ministerio-publico-de-alagoas-bate-recorde-e-registra-25-mil-inscricoes
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   AGU: Cebraspe contratada para ENAP e concursos
-URL:     https://www.monsterconcursos.com.br/blog/concurso-agu-2026-p17477
-Snippet: 
-
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Vagas de emprego e cursos no Pará: guia de dezembro 2026 | G1 - Globo
-URL:     https://g1.globo.com/pa/para/noticia/2026/12/03/veja-servicos-e-oportunidades-de-dezembro-de-2026-no-para.ghtml
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   Câmara Municipal de Paranaguá abre <b>concurso</b> com salários de até R$ 10 mil - Maringa.Com
-URL:     https://noticias.maringa.com/49827/camara-municipal-de-paranagua-abre-concurso-com-salarios-de-ate-r-10-mil
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   Itapema anuncia <b>concurso</b> público com salários de até R$ 12,3 mil; confira as vagas
-URL:     https://visornoticias.com.br/itapema-anuncia-concurso-publico-com-salarios-de-ate-r-123-mil-confira-as-vagas/
+Title:   Município de Lages SC abre processo <b>seletivo</b> com 44 vagas temporárias - Folha Dirigida
+URL:     https://folha.qconcursos.com/n/municipio-de-lages-sc-abre-processo-seletivo-com-44-vagas-temporarias
 Snippet: 
 
 Term:    seletivo concurso residencia juridica
-Title:   PROCESSO <b>SELETIVO</b> EQUIPE PROFISSIONAL VIAMÃO (Edital 01/2026) Etapa - IPHAC
-URL:     https://iphac.org.br/processo-seletivo-equipe-profissional-viamao-edital-01-2026/
+Title:   <b>Concurso</b> Público: 8 editais publicados nesta sexta-feira (4/12)
+URL:     https://blog.grancursosonline.com.br/concurso-publico-4-dezembro-2026/
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   TJ BA: novo <b>concurso</b> em estudos para 2027
+URL:     https://www.monsterconcursos.com.br/blog/concurso-tj-ba-ba-2026-p17579
 Snippet: 
 
 Term:    seletivo concurso estagio de pos graduacao direito
-Title:   TRE-PB abre vagas de <b>estágio</b> com bolsas de até R$ 2 mil na Paraíba | ClickPB
-URL:     https://www.clickpb.com.br/emprego/vagas-estagio-tre-pb.html
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   <b>Concurso</b> Receita Federal: edital deve ser publicado em dezembro, confirma FGV
-URL:     https://centraldeconcursos.com.br/noticia/concurso-receita-federal-edital-deve-ser-publicado-em-dezembro-confirma-fgv
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   Processo <b>seletivo</b> Prefeitura de Caetité (BA) é publicado - Concursos no Brasil
-URL:     https://concursosnobrasil.com/concursos/ba/2026/12/03/processo-seletivo-prefeitura-de-caetite-ba-e-publicado/
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   Prefeitura de Lajeado Grande, Santa Catarina, anuncia <b>seletivo</b> - Concursos no Brasil
-URL:     https://concursosnobrasil.com/concursos/sc/2026/12/03/prefeitura-de-lajeado-grande-santa-catarina-anuncia-seletivo/
-Snippet: 
-
-Term:    seletivo concurso tecnico juridico
-Title:   IFF aplica prova de cursos <b>técnicos</b> neste domingo - O Fluminense
-URL:     https://ofluminense.com.br/iff-prova-cursos-tecnicos-6-dezembro-2026-horarios/
-Snippet: 
-
-Term:    seletivo concurso tecnico juridico
-Title:   <b>Concurso</b> Bacen 2026: veto mantém nível médio para <b>Técnico</b>; 50 vagas e salário de R$ 8,3 mil
-URL:     https://www.proximosconcursos.com/concurso-bacen-2026-veto-mantem-nivel-medio-para-tecnico-50-vagas-e-salario-de-r-83-mil/
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   DPDF: inscrições abertas com 7 vagas - Monster Concursos
-URL:     https://www.monsterconcursos.com.br/blog/concurso-dpdf-df-2027-p17359
+Title:   Seleção Pública de Estagiários divulga classificação preliminar de candidatos - TJMMG
+URL:     https://tjmmg.jus.br/selecao-publica-de-estagiarios-divulga-classificacao-preliminar-de-candidatos/
 Snippet: 
 
 Term:    seletivo concurso consultor legislativo
-Title:   Prefeitura de Passa-Quatro - MG abre <b>concurso</b> público com 101 vagas e salários de até R ...
-URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-passa-quatro-mg-abre-concurso-publico-com-101-vagas-e-salarios-de-ate-16524
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   <b>Concurso</b> Prefeitura de Cedral SP: Vagas em 2 editais
-URL:     https://www.novaconcursos.com.br/portal/concursos/prefeitura-de-cedral-sp/
+Title:   <b>Concurso</b> Bacen nível médio: veto mantém 50 vagas de Técnico
+URL:     https://www.novaconcursos.com.br/portal/noticias/concurso-bacen-nivel-medio-veto/
 Snippet: 
 
 Term:    seletivo concurso residencia juridica
-Title:   DPE-RN abre <b>concurso</b> com 10 vagas para defensor público e salário de R$ 32,3 mil
-URL:     https://portalgazetarn.com/dpe-rn-abre-concurso-com-10-vagas-para-defensor-publico-e-salario-de-r-323-mil/
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   Prefeitura de Formiga - MG abre processo <b>seletivo</b> para cadastro reserva na educação e engenharia
-URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-formiga-mg-abre-processo-seletivo-para-cadastro-reserva-na-educacao-e-engenharia
-Snippet: 
-
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   USP abre processo <b>seletivo</b> para facilitadores da Univesp - BOM DIA GUARULHOS
-URL:     https://bomdiaguarulhos.com.br/noticia/85699/usp-abre-processo-seletivo-para-facilitadores-da-univesp
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   Cláudio Belmino vai assumir a Procuradoria-Geral do Estado, anuncia Arthur Henrique
-URL:     https://roraima1.com.br/claudio-belmino-vai-assumir-a-procuradoria-geral-do-estado-anuncia-arthur-henrique/
-Snippet: 
-
-Term:    seletivo concurso tecnico juridico
-Title:   <b>Concurso</b> Inea RJ tem banca organizadora definida para 150 vagas | Folha Dirigida
-URL:     https://folha.qconcursos.com/n/concurso-inea-rj-fgv-2026
+Title:   <b>Residência</b> médica em Palmas oferece 20 vagas e bolsa de R$ 4,1 mil; veja como se inscrever
+URL:     https://gazetadocerrado.com.br/tocantins/palmas/residencia-medica-em-palmas-oferece-20-vagas-e-bolsa-de-r-41-mil-veja-como-se-inscrever/
 Snippet: 
 
 Term:    seletivo concurso procurador
-Title:   MPMG e município de Iraí de Minas firmam acordo para realização de <b>concurso</b> público
-URL:     https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/mpmg-e-municipio-de-irai-de-minas-firmam-acordo-para-realizacao-de-concurso-publico-2C9F8AA6A22E8B4001A23DC2963B0B1E-00.shtml
+Title:   Prefeitura de Lavrinhas - SP abre processo <b>seletivo</b> para níveis médio e superior
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-lavrinhas-sp-abre-processo-seletivo-para-niveis-medio-e-superior
 Snippet: 
 
-Term:    seletivo concurso procurador
-Title:   Prefeitura de São Jorge do Ivaí PR abre <b>concurso</b> com 2 vagas e cadastro de reserva
-URL:     https://folha.qconcursos.com/n/prefeitura-de-sao-jorge-do-ivai-pr-abre-concurso-com-2-vagas-e-cadastro-de-reserva
+Term:    seletivo concurso residencia juridica
+Title:   Prefeitura lança edital de processo <b>seletivo</b> com 206 vagas e salários de até R$ 7,1 mil
+URL:     https://www.olhardireto.com.br/agro-e-negocios/noticias/prefeitura-lanca-edital-de-processo-seletivo-com-206-vagas-e-salarios-de-ate-r-71-mil
 Snippet: 
 
-Term:    seletivo concurso procurador
-Title:   <b>Concurso</b> AGU Unificado: termo de referência divulgado - Estratégia Carreiras Jurídicas
-URL:     https://cj.estrategia.com/portal/concurso-agu-unificado-termo-referencia/
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   <b>Concurso</b> da Câmara de Paranaguá reúne 20 vagas - Agência Sertão
-URL:     https://agenciasertao.com/concursos/noticias/concurso-camara-paranagua-20-vagas/
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   EDITAL N° 05/2026 - <b>Advogado</b> para composição de lista tríplice para preenchimento de ...
-URL:     https://www.tjpb.jus.br/w/edital-n°-05/2026-advogado-para-composição-de-lista-tríplice-para-preenchimento-de-vaga-de-desembargador-eleitoral-efetivo-1
+Term:    seletivo concurso direito
+Title:   UFOPA ABRE <b>CONCURSO</b> PÚBLICO COM 47 VAGAS PARA PROFESSORES EFETIVOS ...
+URL:     https://oimpacto.com.br/2026/12/ufopa-abre-concurso-publico-com-47-vagas-para-professores-efetivos-em-oito-municipios-do-para/
 Snippet: 
 
 Term:    seletivo concurso assessor juridico
-Title:   Conselho Regional em Pernambuco avança nos preparativos para novo <b>concurso</b> público
-URL:     https://imprensa24h.com.br/concurso-core-pe-banca-definicao/
+Title:   <b>Concurso</b> Prefeitura de Passa-Quatro (MG) abre mais de 100 vagas
+URL:     https://concursosnobrasil.com/concursos/mg/2026/12/04/concurso-prefeitura-de-passa-quatro-mg-abre-mais-de-100-vagas/
+Snippet: 
+
+Term:    seletivo concurso direito
+Title:   CNU 2027: decisão sobre novo <b>concurso</b> será tomada no início do ano
+URL:     https://www.proximosconcursos.com/cnu-2027-decisao-sobre-novo-concurso-sera-tomada-no-inicio-do-ano-veja-as-previsoes-e-como-estudar/
+Snippet: 
+
+Term:    seletivo concurso advogado
+Title:   Prefeitura de Urubici - SC abre processo <b>seletivo</b> para cadastro reserva em diversos cargos
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-urubici-sc-abre-processo-seletivo-para-cadastro-reserva-em-diversos-cargos
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   Inscrições gratuitas: PGE-BA abre seleção com 20 vagas para <b>pós</b>-graduandos em <b>Direito</b>
+URL:     https://www.acordacidade.com.br/bahia/salvador/inscricoes-gratuitas-pge-ba-abre-selecao-com-20-vagas-para-pos-graduandos-em-direito/
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   Prefeitura de Cambuí - MG anuncia <b>concurso</b> público para o cargo de advogado
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-cambui-mg-anuncia-concurso-publico-para-o-cargo-de-advogado
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   Comarca de Três Lagoas abre processo <b>seletivo</b> para estagiários em Direito - Enfoque MS
+URL:     https://www.enfoquems.com.br/comarca-de-tres-lagoas-abre-processo-seletivo-para-estagiarios-em-direito/
 Snippet: 
 
 Term:    seletivo concurso consultor legislativo
+Title:   <b>Concurso</b> Câmara de Osasco SP abre inscrições com salários de até R$ 14 mil
+URL:     https://auxilioconcursos.com.br/concurso-camara-de-osasco-sp-abre-inscricoes-com-salarios-de-ate-r-14-mil-veja-cargos-e-como-participar/
+Snippet: 
+
+Term:    seletivo concurso consultor legislativo
+Title:   Cubatão SP abre <b>concurso</b> para assistente social
+URL:     https://www.monsterconcursos.com.br/blog/concurso-prefeitura-de-cubatao-sp-2026-5297
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   Governo de Minas expande vagas e cursos no ensino superior público - RCWTV
+URL:     https://www.rcwtv.com.br/noticia/governo-de-minas-expande-vagas-e-cursos-no-ensino-superior-publico
+Snippet: 
+
+Term:    seletivo concurso consultor legislativo
+Title:   <b>Concurso</b> Senappen: com seleção prevista, governo cria 500 vagas por meio de Medida Provisória
+URL:     https://jcconcursos.com.br/amp/noticia/concursos/concurso-senappen-com-selecao-prevista-governo-cria-500-vagas-por-meio-de-medida-provisoria-146940
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   PGE-BA abre seleção para 20 vagas de <b>estágio de pós</b>-<b>graduação</b> em <b>Direito</b>
+URL:     https://www.falavoce.com.br/noticias/11466-2026/12/04/pge-ba-abre-selecao-para-20-vagas-de-estagio-de-pos-graduacao-em-direito
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   Prefeitura de Cerro Branco - RS abre oito processos <b>seletivos</b> para a área da educação
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-cerro-branco-rs-abre-oito-processos-seletivos-para-a-area-da-educacao
+Snippet: 
+
+Term:    seletivo concurso direito
+Title:   <b>Concurso</b> TJ CE: comissão formada para juiz
+URL:     https://www.monsterconcursos.com.br/blog/concurso-tj-ce-ce-2026-p17554
+Snippet: 
+
+Term:    seletivo concurso consultor legislativo
+Title:   Inscrições para <b>concurso</b> da Câmara de Petrolina terminam neste sábado (5)
+URL:     https://waldineypassos.com.br/inscricoes-para-concurso-da-camara-de-petrolina-terminam-neste-sabado-5/
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   Prefeitura de Guiratinga - MT abre dois concursos públicos com 45 vagas em diversas áreas
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-guiratinga-mt-abre-dois-concursos-publicos-com-45-vagas-em-diversas-areas
+Snippet: 
+
+Term:    seletivo concurso direito
+Title:   MPBA recomenda <b>concurso</b> público para profissionais da Policlínica Regional de Santo ...
+URL:     https://www.costasulfm.com.br/index/noticias/id-233099/mpba_recomenda_concurso_publico_para_profissionais_da_policlinica_regional_de_santo_antonio_de_jesus
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   Edital da PGE RS oferecerá 72 vagas em 2026 para <b>Analista</b> e Técnico <b>Jurídico</b>
+URL:     https://imprensa24h.com.br/concurso-pge-rs-edital-2026-vagas/
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   Prefeitura de Santa Teresa abre <b>concurso</b> com 356 vagas; veja cargos e salários
+URL:     https://www.folhavitoria.com.br/trabalho/concursos/prefeitura-de-santa-teresa-abre-concurso-com-356-vagas-veja-cargos-e-salarios/
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   MPPR abre vagas de <b>estágio</b> em Santa Helena para estudantes de <b>Direito</b> e do Ensino Médio
+URL:     https://marechalnews.com.br/noticia/223887/mppr-abre-vagas-de-estagio-em-santa-helena-para-estudantes-de-direito-e-do-ensino-medio-bolsas-chegam-a-r-1-764
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   <b>Procurador</b> destaca determinação de Cláudio Drewes, e médico fala em nome dos ...
+URL:     https://bombabomba.com.br/procurador-destaca-determinacao-de-claudio-drewes-e-medico-fala-em-nome-dos-homenageados-com-a-medalha-pedro-ludovico/
+Snippet: 
+
+Term:    seletivo concurso consultor legislativo
+Title:   Câmara de Caruaru anuncia banca para <b>concurso</b> público com 20 vagas
+URL:     https://www.blogdobrunomuniz.com.br/2026/12/camara-de-caruaru-anuncia-banca-para.html
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   <b>Concurso</b> SETEC Campinas: inscrições abertas para 40 vagas
+URL:     https://www.monsterconcursos.com.br/blog/concurso-setec-campinas-sp-2026-p17536
+Snippet: 
+
+Term:    seletivo concurso direito
+Title:   Prefeitura de Ibiraiaras - RS abre processo <b>seletivo</b> com 3 vagas para motorista
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-ibiraiaras-rs-abre-processo-seletivo-com-3-vagas-para-motorista
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   PGE BA divulga edital de processo <b>seletivo</b> para estágio - Concursos no Brasil
+URL:     https://concursosnobrasil.com/concursos/ba/2026/12/04/pge-ba-divulga-edital-de-processo-seletivo-para-estagio/
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   <b>Concurso</b> TJCE juiz: novo certame é autorizado | Portal IN
+URL:     https://www.portalin.com.br/poder/tjce-autoriza-novo-concurso-para-magistrados-com-foco-voltado-para-as-entrancias-iniciais/
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   <b>Concurso</b> Câmara de Osasco SP: inscrições para níveis médio e superior. Até R$16.707!
+URL:     https://centraldeconcursos.com.br/noticia/concurso-camara-de-osasco-sp-inscricoes-para-niveis-medio-e-superior
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   Um candidato com surdez em um dos ouvidos deverá ser incluído na lista de aprovados ...
+URL:     https://www.instagram.com/p/DgiZ-WTme3d/
+Snippet: 
+
+Term:    seletivo concurso consultor legislativo
+Title:   Prefeitura de Nova Resende - MG cancela processo <b>seletivo</b> para 41 vagas temporárias
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-nova-resende-mg-cancela-processo-seletivo-para-41-vagas-temporarias
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   Prefeitura de Pirangi SP retifica <b>concurso</b> com 22 vagas | Folha Dirigida
+URL:     https://folha.qconcursos.com/n/prefeitura-de-pirangi-sp-retifica-concurso-com-22-vagas
+Snippet: 
+
+Term:    seletivo concurso tecnico juridico
+Title:   Prefeitura de Abatiá (PR) abre seleção com nove vagas e salários de até R$ 4,6 mil
+URL:     https://concursossc.com.br/prefeitura-de-abatia-pr-abre-selecao-com-nove-vagas-e-salarios-de-ate-r-46-mil/
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   Câmaras municipais reúnem 228 vagas em concursos e seleção pelo país - Agência Sertão
+URL:     https://agenciasertao.com/concursos/noticias/camaras-municipais-228-vagas-concursos/
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   <b>Concurso</b> PGE RS <b>Procurador</b>: edital deve sair ainda em 2026
+URL:     https://cj.estrategia.com/portal/concurso-pge-rs-procurador-2026-edital-previsto/
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   Prefeitura de Luiz Antônio - SP abre processo <b>seletivo</b> para professores de diversas áreas
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-luiz-antonio-sp-abre-processo-seletivo-para-professores-de-diversas-areas
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   Prefeitura de Pinhais - PR abre três novos concursos públicos com salários iniciais de até R$ 21 mil
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-pinhais-pr-abre-tres-novos-concursos-publicos-com-salarios-iniciais-de-ate-21-mil
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   Prova do <b>seletivo</b> da Educação de Várzea Grande será aplicada neste domingo (6)
+URL:     https://www.varzeagrande.mt.gov.br/conteudo/26260/prova-do-seletivo-da-educacao-de-varzea-grande-sera-aplicada-neste-domingo-6
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   Urubici SC: processo <b>seletivo</b> aberto com 21 cargos - Monster Concursos
+URL:     https://www.monsterconcursos.com.br/blog/concurso-prefeitura-de-urubici-sc-2027
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   <b>Concurso</b> PGE-RS: <b>Procurador</b>-Geral do Estado confirma novo edital ainda em dezembro - Ceisc
+URL:     https://ceisc.com.br/blog/post/concurso-pge-rs-procurador-geral-do-estado-confirma-novo-edital-ainda-em-dezembro?category=undefined
+Snippet: 
+
+Term:    seletivo concurso tecnico juridico
+Title:   Prefeitura publica edital para preenchimento de 64 vagas com salário de até R$ 8,4 mil
+URL:     https://www.olhardireto.com.br/agro-e-negocios/noticias/prefeitura-publica-edital-para-preenchimento-de-64-vagas-com-salario-de-ate-r-84-mil
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   Prefeitura do Chuí - RS abre seleção para diversos cargos e formação de cadastro reserva
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-do-chui-rs-abre-selecao-para-diversos-cargos-e-formacao-de-cadastro-reserva
+Snippet: 
+
+Term:    seletivo concurso direito
+Title:   Concursos e <b>seletivos</b> oferecem mais de 900 vagas em MT - GC Notícias
+URL:     https://www.gcnoticias.com.br/economia/concursos-e-seletivos-oferecem-mais-de-900-vagas-em-mt/271992512
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   <b>Concurso</b> do TJPB: relação preliminar registra mais de 21 mil inscrições
+URL:     https://www.tjpb.jus.br/web/guest/w/concurso-do-tjpb-relação-preliminar-registra-mais-de-21-mil-inscrições
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   Colorado do Oeste (RO): processo <b>seletivo</b> abre 20 vagas, sem prova e sem taxa
+URL:     https://noticias.meupreparatorio.com.br/concursos/colorado-do-oeste-ro-processo-seletivo-2026-20-vagas-inscricoes-15-12-a-30-12-2026
+Snippet: 
+
+Term:    seletivo concurso tecnico juridico
+Title:   MPPR abre vagas de estágio em Santa Helena para estudantes de Direito e do Ensino Médio
+URL:     https://www.correiodolago.com.br/noticia/mppr-abre-vagas-de-estagio-em-santa-helena-para-estudantes-de-direito-e-do-ensino-medio-bolsas-chegam-a-r-1764/240557/
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   <b>Concurso</b> PGE RS: editais previstos para dezembro; confira! - Blog Gran Cursos Online
+URL:     https://blog.grancursosonline.com.br/concurso-pge-rs-editais-previstos-2026/
+Snippet: 
+
+Term:    seletivo concurso tecnico juridico
+Title:   <b>Concurso</b> Palmital (PR) abre 126 vagas e cadastro reserva com salários de até R$ 22,8 mil
+URL:     https://concursossc.com.br/concurso-palmital-pr-abre-126-vagas-e-cadastro-reserva-com-salarios-de-ate-r-228-mil/
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   <b>Concurso</b> TJ BA: novo edital é estudado para 2027! - Blog Gran Cursos Online
+URL:     https://blog.grancursosonline.com.br/concurso-tj-ba-anunciado-para-2027/
+Snippet: 
+
+Term:    seletivo concurso consultor legislativo
+Title:   Provas para Download - PCI Concursos
+URL:     https://www.pciconcursos.com.br/provas/operador-de-maquinas-patrola-abrangente/94
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   PGE-BA abre inscrições para estagiários de <b>pós</b>-<b>graduação</b> em <b>Direito</b> - Farol da Bahia
+URL:     https://www.faroldabahia.com.br/noticia/pge-ba-abre-inscricoes-para-estagiarios-de-pos-graduacao-em-direito
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   Dourados abre inscrições para processo <b>seletivo</b> de agente de atividade educacional
+URL:     https://midiamax.com.br/cotidiano/emprego-concurso/2026/dourados-abre-inscricoes-processo-seletivo-agente-atividade-educacional/
+Snippet: 
+
+Term:    seletivo concurso assessor juridico
 Title:   <b>Concurso</b> CORE PE: banca em escolha para 2027
 URL:     https://www.monsterconcursos.com.br/blog/concurso-core-pe-pe-2026
 Snippet: 
 
-Term:    seletivo concurso analista juridico
-Title:   <b>Concurso</b> da DPE AM: inscrições abertas para servidores auxiliares
-URL:     https://jcconcursos.com.br/amp/noticia/concursos/concurso-da-dpe-am-inscricoes-abertas-para-servidores-auxiliares-146935
+Term:    seletivo concurso advogado
+Title:   Prefeitura convoca 48 candidatos em processo <b>seletivo</b> de auxiliar administrativo e cuidador social
+URL:     https://primeirapagina.com.br/emprego-e-concursos/prefeitura-convoca-48-candidatos-em-processo-seletivo-de-auxiliar-administrativo-e-cuidador-social/
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   Uneb oferta 70 vagas em três cursos de mestrado - Agência Sertão
+URL:     https://agenciasertao.com/2026/12/04/uneb-70-vagas-mestrado-2027/
 Snippet: 
 
 Term:    seletivo concurso direito
-Title:   Itapema abre <b>concurso</b> público com salários de até R$ 12,3 mil - NoPontoSC
-URL:     https://nopontosc.com.br/2026/12/03/itapema-abre-concurso-publico-com-salarios-de-ate-r-123-mil/
+Title:   MP recomenda ajustes em edital de seleção temporária da educação na BA
+URL:     https://bahia.ba/justica/mp-recomenda-ajustes-em-edital-de-selecao-temporaria-da-educacao-na-ba/
 Snippet: 
 
 Term:    seletivo concurso residencia juridica
-Title:   Fundação de Saúde abre inscrições para processo <b>seletivo</b> simplificado
-URL:     https://reconcavobahia.com.br/noticia/61367/fundacao-de-saude-abre-inscricoes-para-processo-seletivo-simplificado
+Title:   Prefeitura de Lagoão - RS abre processos <b>seletivos</b> com 9 vagas e cadastro reserva
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-lagoao-rs-abre-processos-seletivos-com-9-vagas-e-cadastro-reserva
 Snippet: 
 
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Procon-SP abre cadastro de <b>estágio</b> a partir do próximo dia 7 - Jornal Folha Metropolitana
-URL:     https://www.fmetropolitana.com.br/procon-sp-abre-cadastro-de-estagio-a-partir-do-proximo-dia-7/
+Term:    seletivo concurso procurador
+Title:   <b>Concurso</b> PGE RS: regulamento divulgado
+URL:     https://www.monsterconcursos.com.br/blog/concurso-pge-rs-rs-2026-p17570
 Snippet: 
 
-Term:    seletivo concurso analista juridico
-Title:   Câmara de Simões Filho (BA) abre <b>concurso</b> com 3 vagas e 30 de cadastro de reserva
-URL:     https://noticias.meupreparatorio.com.br/concursos/camara-simoes-filho-ba-concurso-2026-3-vagas-30-cadastro-reserva-inscricoes-09-12-a-14-01
-Snippet: 
-
-Term:    seletivo concurso assessor juridico
-Title:   <b>Concurso</b> Câmara de Osasco (SP): edital e inscrições
-URL:     https://concursosnobrasil.com/concursos/sp/2026/12/03/concurso-camara-de-osasco-sp-edital-e-inscricoes/
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   Médico do TO tem diploma invalidado pela Justiça e deve voltar à faculdade; entenda
-URL:     https://www.direitonews.com.br/2026/12/medico-to-tem-diploma-invalidado-justica-voltar-faculdade.html
-Snippet: 
-
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Nesta quinta-feira (3), a Escola Superior da Magistratura de Alagoas (Esmal) abre as ... - Instagram
-URL:     https://www.instagram.com/p/DgfCqkshL7o/
+Term:    seletivo concurso procurador
+Title:   <b>Concurso</b> PGE RS: edital deve sair ainda neste mês dezembro
+URL:     https://www.direcaoconcursos.com.br/noticias/concurso-pge-rs-edital-dezembro
 Snippet: 
 
 Term:    seletivo concurso advogado
-Title:   Prefeitura de Itapema SC abre <b>concurso</b> com 75 vagas para diversos níveis | Folha Dirigida
-URL:     https://folha.qconcursos.com/n/prefeitura-de-itapema-sc-abre-concurso-com-75-vagas-para-diversos-niveis
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   <b>Concurso</b> CGU: candidatos são convocados para as provas; veja horários - Magistrar
-URL:     https://magistrarcursos.com.br/blog/concurso-cgu-candidatos-sao-convocados-para-as-provas-veja-horarios/
+Title:   Edital Processo <b>Seletivo</b> para atuação no Projeto Professor Tutor Ensino Médio - Editais
+URL:     https://www.educacao.sp.gov.br/uresaojosedoscampos/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zifT0MHQ2dTQxMLEPdXQzMnMxDTf2CAr3CzEz0C7IdFQFGCrjU/?1dmy=&pswid=Z7_MH1A1C404PUHD06NF3FCQ5HMK0&urile=wcm%3Apath%3A%2Fwcm%2Fconnect%2Furesaojosedoscampos_content%2Furesaojosedoscampos%2Feditais_oct%2Fedital+04.12+2
 Snippet: 
 
 Term:    seletivo concurso estagio de pos graduacao direito
-Title:   UNINTA abre inscrições para vagas complementares do Mestrado Profissional em <b>Direito</b> e ...
-URL:     https://sobralonline.com.br/uninta-abre-inscricoes-para-vagas-complementares-do-mestrado-profissional-em-direito-e-desenvolvimento-no-semiarido/
+Title:   PGE-BA Abre Seleção Com 20 Vagas De <b>Estágio De Pós</b>-<b>graduação</b> Em <b>Direito</b> - Taktá
+URL:     https://takta.com.br/municipios/pge-ba-abre-selecao-com-20-vagas-de-estagio-de-pos-graduacao-em-direito/
+Snippet: 
+
+Term:    seletivo concurso direito
+Title:   No Paraná, Prefeitura de Dois Vizinhos lança processo <b>seletivo</b> - Concursos no Brasil
+URL:     https://concursosnobrasil.com/concursos/pr/2026/12/04/no-parana-prefeitura-de-dois-vizinhos-lanca-processo-seletivo/
 Snippet: 
 
 Term:    seletivo concurso residencia juridica
-Title:   MP-AP abre processo <b>seletivo</b> para contratação de profissionais que atuarão no Centro de ...
-URL:     https://chicoterra.com/2026/12/03/mp-ap-abre-processo-seletivo-para-contratacao-de-profissionais-que-atuarao-no-centro-de-atendimento-as-vitimas/
+Title:   Prefeitura de Alfenas MG retifica <b>concurso</b> para 90 vagas na área da Educação
+URL:     https://folha.qconcursos.com/n/prefeitura-de-alfenas-mg-retifica-concurso-para-90-vagas-na-area-da-educacao
 Snippet: 
 
-Term:    seletivo concurso procurador
-Title:   <b>Concurso</b> AGU Unificado: editais serão divulgados em breve!
-URL:     https://blog.grancursosonline.com.br/concurso-agu-unificado-editais-em-breve-2026/
+Term:    seletivo concurso consultor legislativo
+Title:   Concursos em Pernambuco: mais de 4 mil vagas e prazos - Agência Sertão
+URL:     https://agenciasertao.com/concursos/noticias/concursos-pernambuco-mais-de-4-mil-vagas/
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   ProfEPT divulga abertura de inscrições para seleção do mestrado profissional da turma de 2027
+URL:     https://www.acreaovivo.com/noticia/219791/profept-divulga-abertura-de-inscricoes-para-selecao-do-mestrado-profissional-da-turma-de-2027
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   FAMESP (SP) lança três editais de processo <b>seletivo</b> - Concursos no Brasil
+URL:     https://concursosnobrasil.com/concursos/sp/2026/12/04/famesp-sp-lanca-tres-editais-de-processo-seletivo/
 Snippet: 
 
 Term:    seletivo concurso analista juridico
-Title:   INSS: presidente reforça novo edital e confirma pedido de 10 mil vagas
-URL:     https://noticias.focusconcursos.com.br/noticias/inss-presidente-reforca-novo-edital-e-confirma-pedido-de-10-mil-vagas
+Title:   <b>Concurso</b> Receita Federal com 146 vagas: edital em breve
+URL:     https://concursosnobrasil.com/concursos/2026/12/04/concurso-receita-federal-com-146-vagas-edital-em-breve/
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   UNIFAP abre 1.625 vagas em 38 cursos de <b>graduação</b> gratuitos em 2027 - PEBSP
+URL:     https://www.pebsp.com/unifap-abre-1-625-vagas-em-38-cursos-de-graduacao-gratuitos-em-2027-dcs/
+Snippet: 
+
+Term:    seletivo concurso consultor legislativo
+Title:   Câmara de Guarujá - SP abre <b>concurso</b> para Procurador <b>Legislativo</b>
+URL:     https://www.pciconcursos.com.br/noticias/camara-de-guaruja-sp-abre-concurso-para-procurador-legislativo
+Snippet: 
+
+Term:    seletivo concurso procurador
+Title:   PGE AP: regulamento aprovado para novo <b>concurso</b>
+URL:     https://www.monsterconcursos.com.br/blog/concurso-pge-ap-ap-2026
+Snippet: 
+
+Term:    seletivo concurso advogado
+Title:   Quem busca uma vaga no serviço público municipal em Rondônia ganhou uma opção ... - Instagram
+URL:     https://www.instagram.com/p/DgipEUiNaOa/
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   Prefeitura de São Pedro do Sul RS realiza processo <b>seletivo</b> - Concursos no Brasil
+URL:     https://concursosnobrasil.com/concursos/rs/2026/12/04/prefeitura-de-sao-pedro-do-sul-rs-realiza-processo-seletivo/
+Snippet: 
+
+Term:    seletivo concurso residencia juridica
+Title:   Prefeitura de Santo Augusto - RS abre processo <b>seletivo</b> para cadastro reserva em diversas áreas
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-santo-augusto-rs-abre-processo-seletivo-para-cadastro-reserva-em-diversas-areas
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   Ibicoara (BA): processo <b>seletivo</b> abre 407 vagas e cadastro de reserva; inscrições até 09/12
+URL:     https://noticias.meupreparatorio.com.br/concursos/ibicoara-ba-processo-seletivo-2026-407-vagas-cadastro-reserva-inscricoes-ate-09-12
+Snippet: 
+
+Term:    seletivo concurso advogado
+Title:   Inscrições para <b>concurso</b> de remoção do magistério começaram nesta sexta (4) - Prefeitura da Serra
+URL:     https://www.serra.es.gov.br/noticias/inscricoes-para-concurso-de-remocao-do-magisterio-comecam-nesta-sexta-4
 Snippet: 
 
 Term:    seletivo concurso tecnico juridico
-Title:   14 concursos públicos para acompanhar em 2027 - Tribuna do Povo
-URL:     https://www.tribunadopovoto.com.br/noticia/113319/14-concursos-publicos-para-acompanhar-em-2027/amp
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   Câmara de Mossoró - RN abre <b>concurso</b> público com 57 vagas e remunerações de até R$ 8.810,69
-URL:     https://www.pciconcursos.com.br/noticias/camara-de-mossoro-rn-abre-concurso-publico-com-57-vagas-e-remuneracoes-de-ate-8810
-Snippet: 
-
-Term:    seletivo concurso direito
-Title:   Câmara de Bonito de Minas (MG) abre <b>concurso</b> com 3 vagas e salários de até R$ 2.035
-URL:     https://noticias.meupreparatorio.com.br/concursos/camara-de-bonito-de-minas-mg-concurso-2026-edital-01-3-vagas-inscricoes-04-03-a-02-04-2027
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   Câmara de Cáceres terá <b>seletivo</b> e novo <b>concurso</b> público para jornalista - Folha 5
-URL:     https://www.folha5.com.br/bugre-online/camara-de-caceres-tera-seletivo-e-novo-concurso-publico-para-jornalista/19436
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   <b>Concurso</b> PGM Santa Teresa ES: edital publicado com 2 vagas
-URL:     https://cj.estrategia.com/portal/concurso-pgm-santa-teresa-es/
+Title:   <b>Concurso</b> TJ TO: tribunal forma equipe para contratação da banca - Folha Dirigida
+URL:     https://folha.qconcursos.com/n/concurso-tj-to-equipe-contratacao-banca-2026
 Snippet: 
 
 Term:    seletivo concurso advogado
-Title:   <b>Concurso</b> CGU: edital publicado com 60 vagas
-URL:     https://www.monsterconcursos.com.br/blog/concurso-cgu-2026-p17439
-Snippet: 
-
-Term:    seletivo concurso direito
-Title:   Alerta: Defensoria Pública do RN abre <b>concurso</b> com 10 vagas e salário inicial de R$ 32,3 mil
-URL:     https://ismaelmedeiros.com.br/alerta-defensoria-publica-do-rn-abre-concurso-com-10-vagas-e-salario-inicial-de-r-323-mil/
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   Prefeitura de Santa Teresa ES abre <b>concurso</b> com 356 vagas para diversos níveis de escolaridade
-URL:     https://folha.qconcursos.com/n/prefeitura-de-santa-teresa-es-abre-concurso-com-356-vagas-para-diversos-niveis-de-escolaridade
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   As inscrições para 22 concursos e processos <b>seletivos</b> encerram hoje. Veja quais
-URL:     https://atlaspublico.com.br/boletins/as-inscricoes-para-22-concursos-e-processos-seletivos-107386
+Title:   Assembleia de RO aprova auxílio para deputados que não forem reeleitos - Tribuna Popular
+URL:     https://tribunapopular.com.br/assembleia-de-ro-aprova-auxilio-para-deputados-que-nao-forem-reeleitos/
 Snippet: 
 
 Term:    seletivo concurso procurador
-Title:   Prefeitura de Santa Teresa - ES abre <b>concurso</b> com 356 vagas em diversas áreas
-URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-teresa-es-abre-concurso-com-356-vagas-em-diversas-areas
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   Secretaria Municipal de Saúde de Schroeder SC abre processo <b>seletivo</b> com 3 vagas na ESF
-URL:     https://folha.qconcursos.com/n/secretaria-municipal-de-saude-de-schroeder-sc-abre-processo-seletivo-com-3-vagas-na-esf
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   Vazante (MG): processo <b>seletivo</b> da prefeitura com dezenas de cargos tem inscrições gratuitas ...
-URL:     https://noticias.meupreparatorio.com.br/concursos/vazante-mg-processo-seletivo-2027-edital-01-inscricoes-gratuitas-ate-04-12
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   14 concursos públicos para acompanhar em 2027 - Arena de Notícias
-URL:     https://arenadenoticias.com.br/noticia/188239/14-concursos-publicos-para-acompanhar-em-2027
+Title:   <b>Concurso</b> Câmara de Guarujá (SP): inscrições abertas
+URL:     https://www.monsterconcursos.com.br/blog/concurso-camara-de-guaruja-sp-2027
 Snippet: 
 
 Term:    seletivo concurso consultor legislativo
-Title:   <b>Concurso</b> Santa Teresa ES: saiu o edital; inscrições abrem em 09/12
-URL:     https://www.monsterconcursos.com.br/blog/concurso-santa-teresa-es-es-2027
+Title:   Câmara do Cabo de Santo Agostinho prorroga <b>concurso</b> público até dezembro de 2028
+URL:     https://jaulacursos.com.br/noticias/camara-do-cabo-de-santo-agostinho-prorroga-concurso-publico-ate-dezembro-de-2028
 Snippet: 
 
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Teco reajusta bolsas de <b>estágio</b> em até 80% e anuncia novo processo <b>seletivo</b> em Itapevi
-URL:     https://noticias.itapevi.sp.gov.br/teco-reajusta-bolsas-de-estagio-em-ate-80-e-anuncia-novo-processo-seletivo-em-itapevi/
+Term:    seletivo concurso consultor legislativo
+Title:   Prefeitura de Divinolândia - SP abre processo <b>seletivo</b> para cadastro reserva em diversas áreas
+URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-divinolandia-sp-abre-processo-seletivo-para-cadastro-reserva-em-diversas-areas
 Snippet: 
 
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Ufam conclui seleção para 636 vagas de <b>graduação</b> em cinco cidades do interior do AM
-URL:     https://novo2026.portaldoholanda.com.br/educacao/ufam-conclui-selecao-para-636-vagas-de-graduacao-em-cinco-cidades-do-interior-do-am
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   Vagas em Cuiabá pagam até R$ 15 mil: veja oportunidades do Balcão de Emprego
-URL:     https://primeirapagina.com.br/emprego-e-concursos/vagas-em-cuiaba-pagam-ate-r-15-mil-veja-oportunidades-do-balcao-de-emprego/
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   <b>Concurso</b> AGU Unificado: editais em breve
-URL:     https://www.monsterconcursos.com.br/blog/concurso-agu-2026-p17453
+Term:    seletivo concurso direito
+Title:   <b>Concurso</b> IFG: edital publicado com 63 vagas
+URL:     https://concursosnobrasil.com/concursos/go/2026/12/04/concurso-ifg-go-divulga-edital-com-63-vagas/
 Snippet: 
 
 Term:    seletivo concurso residencia juridica
-Title:   PopRuaJud: TJPB participará de mutirão que promove cidadania, orientações <b>jurídicas</b> e doações
-URL:     https://www.tjpb.jus.br/web/guest/w/popruajud-tjpb-participará-de-mutirão-que-promove-cidadania-orientações-jurídicas-e-doações
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   <b>Concurso</b> Câmara de Simões Filho (BA): edital oferece 33 vagas
-URL:     https://concursosnobrasil.com/concursos/ba/2026/12/03/concurso-camara-de-simoes-filho-ba-edital-oferece-33-vagas/
+Title:   RECURSO CONTRA O RESULTADO DA PROVA PRÁTICA DO PSS – EDITAL Nº 52/2026
+URL:     https://appsindicato.org.br/orientacao-juridica-pss-edital-522026/
 Snippet: 
 
 Term:    seletivo concurso procurador
-Title:   PGE CE <b>Procurador</b> previsto no orçamento de 2027 - Monster Concursos
-URL:     https://www.monsterconcursos.com.br/blog/concurso-pge-ce-ce-2026-p17417
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   MPRO promove dois promotores de Justiça ao cargo de <b>procurador</b> de Justiça - News Rondônia
-URL:     https://newsrondonia.com.br/noticias/2026/12/03/mpro-promove-dois-promotores-de-justica-ao-cargo-de-procurador-de-justica/
-Snippet: 
-
-Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Abertas vagas de <b>estágio</b> no TRE-PB para atuar na capital e no interior
-URL:     https://www.tre-pb.jus.br/comunicacao/noticias/2026/Dezembro/abertas-vagas-de-estagio-no-tre-pb-para-atuar-na-capital-e-no-interior
-Snippet: 
-
-Term:    seletivo concurso advogado
-Title:   Trainee Sebrae Goiás 2026: resultado final já pode ser consultado | Instituto Verbena - UFG
-URL:     https://institutoverbena.ufg.br/n/206691-trainee-sebrae-goias-2026-resultado-final-ja-pode-ser-consultado
-Snippet: 
-
-Term:    seletivo concurso residencia juridica
-Title:   SUS-SP 2027 terá correção comentada da prova de <b>residência</b> pela Medcel - Portal Afya
-URL:     https://portal.afya.com.br/carreira/sus-sp-2027-tera-correcao-comentada-da-prova-de-residencia-pela-medcel
+Title:   PGE-BA abre inscrições para seleção emergencial de estagiários de pós-graduação em Direito
+URL:     https://rbtv.com.br/noticia/39217/pge-ba-abre-inscricoes-para-selecao-emergencial-de-estagiarios-de-pos-graduacao-em-direito
 Snippet: 
 
 Term:    seletivo concurso tecnico juridico
-Title:   Em Ibicoara, BA, Prefeitura abre 407 vagas pelo REDA - Concursos no Brasil
-URL:     https://concursosnobrasil.com/concursos/ba/2026/12/03/em-ibicoara-ba-prefeitura-abre-407-vagas-pelo-reda/
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   <b>Concurso</b> DPDF: inscrições abrem nesta quinta-feira (3/12)!
-URL:     https://blog.grancursosonline.com.br/concurso-dpdf-inscricoes-abertas-2026/
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   <b>Concurso</b> Bacen: mantido nível médio para técnico
-URL:     https://centraldeconcursos.com.br/noticia/concurso-bacen-mantido-nivel-medio-para-tecnico
-Snippet: 
-
-Term:    seletivo concurso consultor legislativo
-Title:   <b>Concurso</b> Bacen: veto mantém nível médio para Técnico! - Blog Gran Cursos Online
-URL:     https://blog.grancursosonline.com.br/concurso-bacen-veto-mantem-nivel-medio-2026/
-Snippet: 
-
-Term:    seletivo concurso analista juridico
-Title:   <b>Concurso</b> TJ MS: 600 vagas previstas, até R$ 14,7 mil
-URL:     https://www.monsterconcursos.com.br/blog/concurso-tj-ms-ms-2026-p17475
-Snippet: 
-
-Term:    seletivo concurso procurador
-Title:   Prefeitura de Curitiba divulga locais de prova de <b>concurso</b> com cerca de 50 mil candidatos
-URL:     https://www.bemparana.com.br/noticias/parana/prefeitura-de-curitiba-divulga-locais-de-prova-de-concurso-com-cerca-de-50-mil-candidatos/
-Snippet: 
-
-Term:    seletivo concurso assessor juridico
-Title:   TJPB publica resultado da heteroidentificação da Residência <b>Jurídica</b> e Multidisciplinar
-URL:     https://www.tjpb.jus.br/web/guest/w/tjpb-publica-resultado-da-heteroidentificação-da-residência-jurídica-e-multidisciplinar
+Title:   FSVC (BA) divulga edital de processo <b>seletivo</b> - Concursos no Brasil
+URL:     https://concursosnobrasil.com/concursos/ba/2026/12/04/fsvc-ba-divulga-edital-de-processo-seletivo/
 Snippet: 
 
 Term:    seletivo concurso estagio de pos graduacao direito
-Title:   Serviços e oportunidades no Pará em dezembro de 2026; veja o que está disponível e ...
-URL:     https://surgiu.com.br/2026/12/03/servicos-e-oportunidades-no-para-em-dezembro-de-2026-veja-o-que-esta-disponivel-e-como-participar/
+Title:   TRE-PB abre vagas de <b>estágio</b> com bolsas de até R$ 2 mil na Paraíba - Política JP
+URL:     https://www.politicajp.com.br/noticia/44960/tre-pb-abre-vagas-de-estagio-com-bolsas-de-ate-r-2-mil-na-paraiba
 Snippet: 
 
-Term:    seletivo concurso advogado
-Title:   <b>Concurso</b> Receita Federal: FGV confirma edital ainda em dezembro - Degrau Cultural
-URL:     https://degraucultural.com.br/noticia/concurso-receita-federal-fgv-confirma-edital-ainda-em-dezembro
+Term:    seletivo concurso residencia juridica
+Title:   Palmas oferece 20 vagas em <b>residência</b> médica com bolsa de R$ 4,1 mil e auxílio-moradia
+URL:     https://tocantins.jornalopcao.com.br/noticias/palmas-oferece-20-vagas-em-residencia-medica-com-bolsa-de-r-41-mil-e-auxilio-moradia-605927/
+Snippet: 
+
+Term:    seletivo concurso tecnico juridico
+Title:   SEAP - MA abre 9 processos <b>seletivos</b> para cadastro reserva em unidades prisionais
+URL:     https://www.pciconcursos.com.br/noticias/seap-ma-abre-9-processos-seletivos-para-cadastro-reserva-em-unidades-prisionais
+Snippet: 
+
+Term:    seletivo concurso assessor juridico
+Title:   <b>Concurso</b> CORE PE: iniciada escolha da banca para nova seleção
+URL:     https://jcconcursos.com.br/noticia/concursos/concurso-core-pe-iniciada-escolha-da-banca-para-nova-selecao-146947
+Snippet: 
+
+Term:    seletivo concurso assessor juridico
+Title:   <b>Concurso</b> DPE-PB reabre inscrições com salários de até R$ 5,1 mil
+URL:     https://auxilioconcursos.com.br/concurso-dpe-pb-reabre-inscricoes-com-salarios-de-ate-r-51-mil/
 Snippet: 
 
 Term:    seletivo concurso direito
-Title:   14 concursos públicos para acompanhar em 2027 - Itapecuru Notícias
-URL:     https://www.itapecurunoticias.com/noticia/10693/14-concursos-publicos-para-acompanhar-em-2027
+Title:   Universidade Federal do Amapá abre <b>concurso</b> com 11 vagas para professor do magistério superior
+URL:     https://folha.qconcursos.com/n/universidade-federal-do-amapa-abre-concurso-com-11-vagas-para-professor-do-magisterio-superior
 Snippet: 
 
-Term:    seletivo concurso consultor legislativo
-Title:   Secretaria Municipal de Educação de Dourados MS publica processo <b>seletivo</b> ... - Folha Dirigida
-URL:     https://folha.qconcursos.com/n/secretaria-municipal-de-educacao-de-dourados-ms-publica-processo-seletivo-para-cadastro-de-reserva-de-agente-de-atividade-educacional
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   FIM DE SEMANA DE MUITAS OPORTUNIDADES DE CURSOS, ESTÁGIOS E VAGAS DE ...
+URL:     https://petronoticias.com.br/fim-de-semana-de-muitas-oportunidades-de-cursos-estagios-e-vagas-de-emprego-pelo-brasail-aproveite/
 Snippet: 
 
-Term:    seletivo concurso procurador
-Title:   Prefeitura de Montenegro - RS abre <b>concurso</b> público com vagas para diversos cargos e ...
-URL:     https://www.pciconcursos.com.br/noticias/prefeitura-de-montenegro-rs-abre-concurso-publico-com-vagas-para-diversos-cargos-e-cadastro-reserva
+Term:    seletivo concurso advogado
+Title:   <b>Concurso</b> Público de Matão terá provas neste domingo
+URL:     https://acomarcanet.com.br/noticia/2026/12/concurso-publico-de-matao-tera-provas-neste-domingo
+Snippet: 
+
+Term:    seletivo concurso estagio de pos graduacao direito
+Title:   TRE-PB abre seleção para estágios com bolsas no valor de até R$ 2 mil - LeiaJá
+URL:     https://www.leiaja.com/carreiras/2026/12/04/tre-pb-abre-selecao-para-estagios-com-bolsas-no-valor-de-ate-r-2-mil-confira-como-acessar/
+Snippet: 
+
+Term:    seletivo concurso advogado
+Title:   Prefeitura contrata Instituto AOCP para seleção com 50 vagas na segurança pública
+URL:     https://concursossc.com.br/concurso-joinville-sc-prefeitura-contrata-instituto-aocp-para-selecao-com-50-vagas-na-seguranca-publica/
+Snippet: 
+
+Term:    seletivo concurso analista juridico
+Title:   <b>Concurso</b> TJ BA 2027: presidente prevê estudo e confirma déficit | Folha Dirigida
+URL:     https://folha.qconcursos.com/n/concurso-tj-ba-2027-estudo-edital-deficit
 Snippet: 
 
