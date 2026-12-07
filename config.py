@@ -25,13 +25,40 @@ def _load_env_file() -> None:
 
 _load_env_file()
 
-# TypeSafe AI (Jev) - Classificação e Triagem / Classification & Triage
-TYPESAFE_API_KEY = os.environ.get("TYPESAFE_API_KEY", "")
-TYPESAFE_API_URL = "https://api.typesafe.ai/v1/systemone"
-TYPESAFE_MODEL = "jev-latest"
-TYPESAFE_CERTAINTY_THRESHOLD = 0.90
-TYPESAFE_DISCARD_THRESHOLD = 0.15
-TYPESAFE_TIMEOUT = 15.0
+def load_ai_api_keys() -> list[str]:
+    """Carrega chaves de API em ordem de prioridade (AI_API_KEY_1..4, AI_API_KEYS, AI_API_KEY)."""
+    keys: list[str] = []
+    seen: set[str] = set()
+
+    def _add(raw: str) -> None:
+        cleaned = raw.strip()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            keys.append(cleaned)
+
+    for idx in range(1, 5):
+        _add(os.environ.get(f"AI_API_KEY_{idx}", ""))
+
+    multi = os.environ.get("AI_API_KEYS", "")
+    if multi:
+        for part in multi.split(","):
+            _add(part)
+
+    if not keys:
+        _add(os.environ.get("AI_API_KEY", ""))
+
+    return keys
+
+
+# Chaves e configuração da API de Decisão (Triagem) / API keys & Decision API config
+AI_API_KEYS: list[str] = load_ai_api_keys()
+DECISION_API_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
+DECISION_MODEL = "gemini-decision-1"
+DECISION_CERTAINTY_THRESHOLD = 0.90
+DECISION_DISCARD_THRESHOLD = 0.15
+DECISION_TIMEOUT = 20.0
+DECISION_MAX_CHARS = 2400
+DECISION_DEEP_PROBE_CHARS = 1500
 
 # Páginas de listagem que serão raspadas / Listing pages to scrape
 TARGET_URLS = [
@@ -71,7 +98,7 @@ HISTORY_DIR = "history"  # Pasta de relatórios datados / Datedreports folder
 # Limites e janelas / Limits and windows
 MAX_ABSENCES = 3                # Execuções consecutivas sem ver a URL antes de removê-la
 MAX_PAGE_CHARS = 7000           # Tamanho máximo do texto enviado à IA
-API_PAUSE = 0.1                 # Pausa entre chamadas à OpenAI
+API_PAUSE = 0.1                 # Pausa padrão entre chamadas de API
 BLOCK_403_DAYS = 30             # Bloqueio de domínio após 403
 MAX_URL_FAILURES = 3            # Falhas consecutivas antes de aplicar cooldown
 URL_COOLDOWN_DAYS = 30          # Duração do cooldown por URL com falhas

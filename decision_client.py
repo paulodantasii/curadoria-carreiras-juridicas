@@ -1,26 +1,28 @@
-"""Cliente TypeSafe AI (System One / Jev) / TypeSafe AI Client (System One / Jev)
+"""Cliente da API de Decisão para triagem jurídica / Decision API Client for legal triage
 
-Fornece interface para o modelo Jev da TypeSafe AI:
-- Triagem com Speculative Fan-Out (4 perguntas simultâneas em ~100ms)
+Fornece interface para triagem de alto recall com perguntas paralelas:
+- Classificação simultânea (noul + choice) em uma única passagem
 - Cálculo determinístico de Composite Score em código
 - Deep Probe cirúrgico para desempate autônomo na zona de incerteza (< 90% de certeza)
-- Resiliência a rate limits (429/529) com backoff exponencial
+- Rotação round-robin entre múltiplas chaves de API e resiliência a rate limits (429/503/529)
 """
-import json
 import logging
 import re
+import threading
 import time
 from typing import Any, Optional
 
 import requests
 
 from config import (
-    TYPESAFE_API_KEY,
-    TYPESAFE_API_URL,
-    TYPESAFE_CERTAINTY_THRESHOLD,
-    TYPESAFE_DISCARD_THRESHOLD,
-    TYPESAFE_MODEL,
-    TYPESAFE_TIMEOUT,
+    DECISION_API_URL,
+    DECISION_CERTAINTY_THRESHOLD,
+    DECISION_DEEP_PROBE_CHARS,
+    DECISION_DISCARD_THRESHOLD,
+    DECISION_MAX_CHARS,
+    DECISION_MODEL,
+    DECISION_TIMEOUT,
+    load_ai_api_keys,
 )
 
 logger = logging.getLogger(__name__)
@@ -34,45 +36,110 @@ _LEGAL_KEYWORDS_RE = re.compile(
 )
 
 
-class TypeSafeClient:
-    """Cliente HTTP para a API TypeSafe AI System One (Jev)"""
+class DecisionClient:
+    """Cliente HTTP thread-safe para a API de Decisão com rotação de chaves"""
 
     def __init__(
         self,
+        api_keys: Optional[list[str]] = None,
         api_key: Optional[str] = None,
         api_url: Optional[str] = None,
         model: Optional[str] = None,
-        timeout: float = TYPESAFE_TIMEOUT,
+        timeout: float = DECISION_TIMEOUT,
+        min_interval: float = 0.4,
     ) -> None:
-        self.api_key: str = TYPESAFE_API_KEY if api_key is None else api_key
-        self.api_url: str = TYPESAFE_API_URL if api_url is None else api_url
-        self.model: str = TYPESAFE_MODEL if model is None else model
+        if api_key is not None:
+            self._api_keys: Optional[list[str]] = [api_key] if api_key else []
+        elif api_keys is not None:
+            self._api_keys = [k for k in api_keys if k]
+        else:
+            self._api_keys = None
+
+        self.api_url: str = DECISION_API_URL if api_url is None else api_url
+        self.model: str = DECISION_MODEL if model is None else model
         self.timeout: float = timeout
+        self.min_interval: float = min_interval
 
-    def call_system_one(
+        self._lock = threading.Lock()
+        self._rr_cursor: int = 0
+        self._last_call_times: dict[int, float] = {}
+        self._cooldown_until: dict[int, float] = {}
+
+    @property
+    def api_keys(self) -> list[str]:
+        if self._api_keys is not None:
+            return self._api_keys
+        return load_ai_api_keys()
+
+    def _acquire_key(self) -> tuple[int, str]:
+        """Seleciona a próxima chave disponível via round-robin respeitando cooldown e pacing"""
+        keys = self.api_keys
+        if not keys:
+            raise ValueError("Nenhuma chave de API configurada (AI_API_KEY_1..4)")
+
+        sleep_for = 0.0
+        chosen_idx = 0
+
+        with self._lock:
+            now = time.time()
+            n = len(keys)
+            available = [
+                (self._rr_cursor + offset) % n
+                for offset in range(n)
+                if self._cooldown_until.get((self._rr_cursor + offset) % n, 0.0) <= now
+            ]
+
+            if available:
+                chosen_idx = available[0]
+            else:
+                chosen_idx = min(
+                    range(n),
+                    key=lambda idx: self._cooldown_until.get(idx, 0.0),
+                )
+
+            self._rr_cursor = (chosen_idx + 1) % n
+            cooldown_end = self._cooldown_until.get(chosen_idx, 0.0)
+            last_time = self._last_call_times.get(chosen_idx, 0.0)
+            target_time = max(now, cooldown_end, last_time + self.min_interval)
+            self._last_call_times[chosen_idx] = target_time
+            sleep_for = target_time - now
+
+        if sleep_for > 0:
+            time.sleep(min(sleep_for, 30.0))
+
+        return chosen_idx, keys[chosen_idx]
+
+    def _mark_cooldown(self, key_idx: int, seconds: float) -> None:
+        with self._lock:
+            self._cooldown_until[key_idx] = max(
+                self._cooldown_until.get(key_idx, 0.0),
+                time.time() + seconds,
+            )
+
+    def call_decision(
         self,
-        state: Any,
+        input_text: str,
         questions: dict[str, Any],
-        max_retries: int = 3,
+        max_retries: int = 4,
     ) -> dict[str, Any]:
-        """Executa uma chamada ao endpoint POST /v1/systemone com retentativas defensivas"""
-        if not self.api_key:
-            raise ValueError("TYPESAFE_API_KEY não configurada no ambiente ou .env")
+        """Executa uma chamada ao endpoint de decisão com rotação de chaves e retentativas"""
+        if not self.api_keys:
+            raise ValueError("Nenhuma chave de API configurada (AI_API_KEY_1..4)")
 
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json",
-        }
         payload = {
             "model": self.model,
-            "state": state,
+            "input": input_text,
             "questions": questions,
         }
 
-        attempt = 0
         backoff_delay = 1.0
+        for attempt in range(max_retries + 1):
+            key_idx, api_key = self._acquire_key()
+            headers = {
+                "x-goog-api-key": api_key,
+                "Content-Type": "application/json",
+            }
 
-        while attempt <= max_retries:
             try:
                 resp = requests.post(
                     self.api_url,
@@ -84,45 +151,74 @@ class TypeSafeClient:
                 if resp.status_code == 200:
                     return resp.json()
 
-                if resp.status_code in (429, 529):
-                    retry_after = resp.headers.get("Retry-After")
-                    sleep_time = float(retry_after) if retry_after else backoff_delay
+                if resp.status_code in (429, 503, 529):
+                    retry_after = resp.headers.get("Retry-After") if hasattr(resp, "headers") else None
+                    default_cd = 15.0 if resp.status_code == 429 else 10.0
+                    try:
+                        cooldown_secs = float(retry_after) if retry_after else default_cd
+                    except (TypeError, ValueError):
+                        cooldown_secs = default_cd
+                    self._mark_cooldown(key_idx, cooldown_secs)
                     logger.warning(
-                        "TypeSafe Jev rate limit/overload (HTTP %d). Aguardando %.2fs (tentativa %d/%d)",
+                        "[TRIAGEM] Limite/indisponibilidade na chave #%d (HTTP %d). Rotacionando (tentativa %d/%d).",
+                        key_idx + 1,
                         resp.status_code,
-                        sleep_time,
                         attempt + 1,
-                        max_retries,
+                        max_retries + 1,
                     )
-                    time.sleep(sleep_time)
-                    attempt += 1
-                    backoff_delay *= 2.0
+                    if retry_after and len(self.api_keys) == 1:
+                        time.sleep(cooldown_secs)
                     continue
 
                 logger.error(
-                    "Erro na API TypeSafe Jev (HTTP %d): %s",
+                    "[TRIAGEM] Erro na API de Decisão na chave #%d (HTTP %d): %s",
+                    key_idx + 1,
                     resp.status_code,
-                    resp.text,
+                    resp.text[:300],
                 )
                 resp.raise_for_status()
 
             except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
-                attempt += 1
-                if attempt > max_retries:
-                    logger.error("Falha de conexão com TypeSafe Jev após %d tentativas: %s", max_retries, e)
+                if attempt >= max_retries:
+                    logger.error("[TRIAGEM] Falha de conexão após %d tentativas: %s", max_retries + 1, e)
                     raise
                 logger.warning(
-                    "Falha temporária de rede com TypeSafe Jev (%s). Tentando novamente em %.2fs",
+                    "[TRIAGEM] Falha temporária de rede na chave #%d (%s). Tentando novamente em %.2fs",
+                    key_idx + 1,
                     e,
                     backoff_delay,
                 )
                 time.sleep(backoff_delay)
                 backoff_delay *= 2.0
 
-        raise RuntimeError(f"TypeSafe Jev falhou após {max_retries} tentativas")
+        raise RuntimeError(f"API de Decisão falhou após {max_retries + 1} tentativas")
 
-    def _extract_legal_snippet(self, text: str, max_chars: int = 1500) -> str:
-        """Extrai seletivamente parágrafos com termos jurídicos para eliminar context rot no desempate"""
+    @staticmethod
+    def _get_noul_prob(answers: dict[str, Any], key: str) -> float:
+        ans = answers.get(key, {})
+        if not isinstance(ans, dict):
+            return 0.0
+        val = ans.get("probability", ans.get("noul", 0.0))
+        try:
+            return float(val)
+        except (TypeError, ValueError):
+            return 0.0
+
+    @staticmethod
+    def _get_choice(answers: dict[str, Any], key: str, default: str) -> tuple[str, float]:
+        ans = answers.get(key, {})
+        if not isinstance(ans, dict):
+            return default, 0.0
+        opt = ans.get("top_option", ans.get("choice", default))
+        conf = ans.get("confidence", 0.0)
+        try:
+            conf_f = float(conf)
+        except (TypeError, ValueError):
+            conf_f = 0.0
+        return (str(opt) if opt else default), conf_f
+
+    def _extract_legal_snippet(self, text: str, max_chars: int = DECISION_DEEP_PROBE_CHARS) -> str:
+        """Extrai seletivamente parágrafos com termos jurídicos para eliminar ruído no desempate"""
         paragraphs = [p.strip() for p in text.split("\n") if p.strip()]
         relevant_parts: list[str] = []
         total_len = 0
@@ -139,7 +235,7 @@ class TypeSafeClient:
         return text[:max_chars]
 
     def _build_primary_questions(self) -> dict[str, Any]:
-        """Monta o lote de 4 perguntas paralelas do Speculative Fan-Out primário"""
+        """Monta o lote de 5 perguntas paralelas da triagem primária"""
         return {
             "has_legal_vacancies": {
                 "type": "noul",
@@ -209,18 +305,15 @@ class TypeSafeClient:
         text: str,
         initial_career: str,
     ) -> tuple[bool, str]:
-        """Deep Probe de segundo nível para resolver ambiguidades exclusivamente com o Jev"""
+        """Deep Probe de segundo nível para resolver ambiguidades na zona de incerteza"""
         snippet = self._extract_legal_snippet(text)
-        state = {
-            "title": title,
-            "focused_excerpt": snippet,
-        }
+        input_text = f"Título: {title.strip()}\n\nTrecho focado:\n{snippet}"
 
         probe_questions = {
             "requires_law_degree_explicitly": {
                 "type": "noul",
                 "instructions": (
-                    "O trecho `focused_excerpt` comprova a existência de vagas ou cargos privativos "
+                    "O trecho focado comprova a existência de vagas ou cargos privativos "
                     "para quem tem formação em Direito (exige Bacharelado em Direito, OAB ou Residência Jurídica)?"
                 ),
                 "criteria": {
@@ -231,7 +324,7 @@ class TypeSafeClient:
             "is_purely_non_legal": {
                 "type": "noul",
                 "instructions": (
-                    "O trecho `focused_excerpt` refere-se exclusivamente a cargos não-jurídicos "
+                    "O trecho focado refere-se exclusivamente a cargos não-jurídicos "
                     "(ex: médicos, enfermagem, professores, engenheiros, técnicos operacionais)?"
                 ),
                 "criteria": {
@@ -242,14 +335,14 @@ class TypeSafeClient:
         }
 
         try:
-            res = self.call_system_one(state, probe_questions)
+            res = self.call_decision(input_text, probe_questions)
             answers = res.get("answers", {})
 
-            law_req = answers.get("requires_law_degree_explicitly", {}).get("noul", 0.0)
-            non_legal = answers.get("is_purely_non_legal", {}).get("noul", 0.0)
+            law_req = self._get_noul_prob(answers, "requires_law_degree_explicitly")
+            non_legal = self._get_noul_prob(answers, "is_purely_non_legal")
 
             logger.info(
-                "TypeSafe Deep Probe -> law_req: %.2f, non_legal: %.2f para '%s'",
+                "[TRIAGEM] Deep Probe -> law_req: %.2f, non_legal: %.2f para '%s'",
                 law_req,
                 non_legal,
                 title[:60],
@@ -270,49 +363,30 @@ class TypeSafeClient:
             return False, "none"
 
         except Exception as e:
-            logger.error("Erro no Deep Probe do Jev para '%s': %s", title[:60], e)
-            # Fail-open para garantir recall em caso de exceção no desempate
+            logger.error("[TRIAGEM] Erro no Deep Probe para '%s': %s", title[:60], e)
             return True, initial_career if initial_career != "none" else "administrativo"
 
     def triage(self, title: str, text: str) -> dict[str, Any]:
-        """Executa a triagem completa e autônoma de um item usando o Jev (System One)
-
-        Retorna dicionário no formato:
-        {
-            "relevant": bool,
-            "career": str,
-            "stage": str,
-            "score": float,
-            "confidence": float,
-            "deep_probed": bool
-        }
-        """
-        clean_text = text[:3500].strip()
-        state = {
-            "title": title.strip(),
-            "text": clean_text,
-        }
+        """Executa a triagem completa e autônoma de um item usando a API de Decisão"""
+        clean_text = text[:DECISION_MAX_CHARS].strip()
+        input_text = f"Título: {title.strip()}\n\nTexto:\n{clean_text}"
 
         questions = self._build_primary_questions()
-        res = self.call_system_one(state, questions)
+        res = self.call_decision(input_text, questions)
         answers = res.get("answers", {})
 
-        p_vacancies = answers.get("has_legal_vacancies", {}).get("noul", 0.0)
-        p_non_legal = answers.get("is_exclusive_non_legal", {}).get("noul", 0.0)
-        p_citation = answers.get("is_only_legislative_citation", {}).get("noul", 0.0)
+        p_vacancies = self._get_noul_prob(answers, "has_legal_vacancies")
+        p_non_legal = self._get_noul_prob(answers, "is_exclusive_non_legal")
+        p_citation = self._get_noul_prob(answers, "is_only_legislative_citation")
 
-        career_ans = answers.get("career", {})
-        career = career_ans.get("choice", "none")
-        career_conf = career_ans.get("confidence", 0.0)
-
-        stage_ans = answers.get("stage", {})
-        stage = stage_ans.get("choice", "indeterminado")
+        career, career_conf = self._get_choice(answers, "career", "none")
+        stage, _ = self._get_choice(answers, "stage", "indeterminado")
 
         # Composite Decision Score
         composite_score = p_vacancies * (1.0 - p_non_legal) * (1.0 - p_citation)
 
         logger.debug(
-            "Jev Triage '%s': score=%.3f, p_vac=%.2f, p_non=%.2f, p_cit=%.2f, career=%s(%.2f)",
+            "[TRIAGEM] '%s': score=%.3f, p_vac=%.2f, p_non=%.2f, p_cit=%.2f, career=%s(%.2f)",
             title[:50],
             composite_score,
             p_vacancies,
@@ -326,7 +400,7 @@ class TypeSafeClient:
         if (
             composite_score >= 0.80
             and career != "none"
-            and (career_conf >= TYPESAFE_CERTAINTY_THRESHOLD or p_vacancies >= TYPESAFE_CERTAINTY_THRESHOLD)
+            and (career_conf >= DECISION_CERTAINTY_THRESHOLD or p_vacancies >= DECISION_CERTAINTY_THRESHOLD)
         ):
             return {
                 "relevant": True,
@@ -339,8 +413,8 @@ class TypeSafeClient:
 
         # 2. Descarte Direto com Alta Certeza (<= 15%)
         if (
-            composite_score <= TYPESAFE_DISCARD_THRESHOLD
-            or (career == "none" and career_conf >= TYPESAFE_CERTAINTY_THRESHOLD and p_vacancies <= 0.20)
+            composite_score <= DECISION_DISCARD_THRESHOLD
+            or (career == "none" and career_conf >= DECISION_CERTAINTY_THRESHOLD and p_vacancies <= 0.20)
         ):
             return {
                 "relevant": False,
@@ -353,7 +427,7 @@ class TypeSafeClient:
 
         # 3. Zona de Incerteza (Certeza < 90%): Deep Probe Focado
         logger.info(
-            "Zona de Incerteza para '%s' (score=%.2f, conf=%.2f). Disparando Deep Probe no Jev...",
+            "[TRIAGEM] Zona de Incerteza para '%s' (score=%.2f, conf=%.2f). Disparando Deep Probe...",
             title[:60],
             composite_score,
             career_conf,

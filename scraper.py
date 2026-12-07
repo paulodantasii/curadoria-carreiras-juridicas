@@ -14,6 +14,7 @@ import os
 import sys
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urljoin, urlparse
 
@@ -21,6 +22,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from ai import (
+    ai_client,
     consolidate_groups,
     evaluate_batch,
     triage_item,
@@ -151,41 +153,65 @@ def collect_all_alerts() -> list:
 
 
 # Análise / Analysis
-def _triage_single(item: dict, db: dict, candidate_items: list, now_utc: str, timeout: int) -> str:
-    """Extrai conteúdo e executa a Triagem Ampla (Flash Lite) / Extracts page and runs Lite triage"""
+def _fetch_and_triage_worker(item: dict, timeout: int = 20) -> dict:
+    """Executa apenas extração HTTP e triagem em thread worker, sem mutar estado compartilhado"""
     url = item["url"]
-    source = item.get("source", "scraping")
-
     real_title, text, error = extract_page(url, timeout=timeout)
 
-    if error == "403":
-        register_403_block(db, url)
-        return "403"
-    if error == "timeout":
-        register_url_failure(db, url, "timeout", source, now_utc)
-        return "timeout"
+    if error in ("403", "timeout"):
+        return {"status": error, "item": item}
     if not text or len(text) < 50:
-        logger.info("Sem texto extraído em %s, pulando.", url)
-        register_url_failure(db, url, "empty", source, now_utc)
-        return "error"
+        return {"status": "empty", "item": item}
 
     title = real_title or item.get("title", "")
     item_meta: dict = {}
     is_candidate = triage_item(url, title, text, item_metadata=item_meta)
+    return {
+        "status": "candidate" if is_candidate else "discarded",
+        "item": item,
+        "real_title": real_title,
+        "text": text,
+        "item_meta": item_meta,
+    }
 
-    if not is_candidate:
-        logger.info("  ↳ [JEV] Descartado: sem relação com carreiras jurídicas.")
+
+def _apply_triage_result(res: dict, db: dict, candidate_items: list, now_utc: str) -> str:
+    """Aplica o resultado da triagem em db e candidate_items exclusivamente na thread principal"""
+    status = res["status"]
+    item = res["item"]
+    url = item["url"]
+    source = item.get("source", "scraping")
+
+    if status == "403":
+        register_403_block(db, url)
+        return "403"
+    if status == "timeout":
+        register_url_failure(db, url, "timeout", source, now_utc)
+        return "timeout"
+    if status == "empty":
+        logger.info("Sem texto extraído em %s, pulando.", url)
+        register_url_failure(db, url, "empty", source, now_utc)
+        return "error"
+    if status == "discarded":
+        logger.info("  ↳ [TRIAGEM] Descartado: sem relação com carreiras jurídicas.")
         record_processed(db, url, source, now_utc)
         return "discarded"
 
-    logger.info("  ↳ [JEV] Pré-aprovado (%s) para refinamento Flash.", item_meta.get("career", "juridico"))
+    item_meta = res.get("item_meta", {})
+    logger.info("  ↳ [TRIAGEM] Pré-aprovado (%s) para refinamento.", item_meta.get("career", "juridico"))
     candidate_items.append({
         **item,
-        "real_title": real_title,
-        "text": text,
+        "real_title": res.get("real_title", ""),
+        "text": res.get("text", ""),
         **item_meta,
     })
     return "candidate"
+
+
+def _triage_single(item: dict, db: dict, candidate_items: list, now_utc: str, timeout: int) -> str:
+    """Extrai conteúdo e executa a Triagem Ampla / Extracts page and runs triage"""
+    res = _fetch_and_triage_worker(item, timeout=timeout)
+    return _apply_triage_result(res, db, candidate_items, now_utc)
 
 
 def analyze_item(item: dict, db: dict, candidate_items: list, now_utc: str) -> str:
@@ -426,7 +452,8 @@ def main():
 
     _write_new_links_file(new_scraping, new_alerts, len(removed_links), len(db), now_utc)
 
-    logger.info("Iniciando Etapa 1: Triagem de %d novos links via Gemini Flash Lite...", total_new)
+    worker_count = max(1, min(4, len(ai_client.api_keys)))
+    logger.info("Iniciando Etapa 1: Triagem de %d novos links (%d worker(s))...", total_new, worker_count)
     candidate_items: list = []
     timeout_queue: list = []
     results_count = {
@@ -446,13 +473,34 @@ def main():
     all_new_items.extend([{**item, "source": "alert"} for item in new_alerts])
 
     t0 = time.time()
+    eligible_items: list = []
     for i, item in enumerate(all_new_items, 1):
         source_tag = "alerta" if item.get("source") == "alert" else "scraping"
-        logger.info("[%d/%d] [%s] %s", i, total_new, source_tag, item["url"])
-        result = analyze_item(item, db, candidate_items, now_utc)
-        results_count[result] = results_count.get(result, 0) + 1
-        if result == "timeout":
-            timeout_queue.append(item)
+        url = item["url"]
+        logger.info("[%d/%d] [%s] %s", i, total_new, source_tag, url)
+        if is_domain_blocked(db, url):
+            d = urlparse(url).netloc.replace("www.", "")
+            logger.info("Domínio '%s' bloqueado por 403, pulando.", d)
+            results_count["blocked"] += 1
+        elif is_url_in_failure_cooldown(db, url):
+            failures = db[url].get("consecutive_failures", 0)
+            logger.info("URL em cooldown (%d falhas), pulando.", failures)
+            results_count["cooldown"] += 1
+        else:
+            eligible_items.append(item)
+
+    if eligible_items:
+        if worker_count > 1:
+            with ThreadPoolExecutor(max_workers=worker_count) as executor:
+                triage_results = list(executor.map(_fetch_and_triage_worker, eligible_items))
+        else:
+            triage_results = [_fetch_and_triage_worker(it) for it in eligible_items]
+
+        for res in triage_results:
+            result = _apply_triage_result(res, db, candidate_items, now_utc)
+            results_count[result] = results_count.get(result, 0) + 1
+            if result == "timeout":
+                timeout_queue.append(res["item"])
     logger.info("Triagem inicial concluída em %s (%d pré-aprovados)", _elapsed(t0), len(candidate_items))
 
     RETRY_TIMEOUTS = [10, 5]
@@ -476,20 +524,27 @@ def main():
     relevant_items: list = []
     if candidate_items:
         batch_size = 3
-        total_batches = (len(candidate_items) + batch_size - 1) // batch_size
+        batches = [
+            candidate_items[b_idx : b_idx + batch_size]
+            for b_idx in range(0, len(candidate_items), batch_size)
+        ]
+        total_batches = len(batches)
         logger.info(
-            "Iniciando Etapa 2: Validação analítica de %d candidatos em %d lotes via Gemini Flash (Extended Thinking)...",
+            "Iniciando Etapa 2: Refinamento de %d candidatos em %d lotes (%d worker(s))...",
             len(candidate_items),
             total_batches,
+            worker_count,
         )
-        t_flash = time.time()
+        t_refine = time.time()
 
-        for b_idx in range(0, len(candidate_items), batch_size):
-            batch = candidate_items[b_idx : b_idx + batch_size]
-            current_batch_num = (b_idx // batch_size) + 1
-            logger.info("Processando lote %d/%d (%d notícias)...", current_batch_num, total_batches, len(batch))
+        if worker_count > 1 and total_batches > 1:
+            with ThreadPoolExecutor(max_workers=worker_count) as executor:
+                batch_evaluations = list(executor.map(evaluate_batch, batches))
+        else:
+            batch_evaluations = [evaluate_batch(b) for b in batches]
 
-            evaluations = evaluate_batch(batch)
+        for current_batch_num, (batch, evaluations) in enumerate(zip(batches, batch_evaluations), 1):
+            logger.info("Lote %d/%d processado (%d notícias).", current_batch_num, total_batches, len(batch))
             for cand, eval_result in zip(batch, evaluations):
                 url = cand["url"]
                 source = cand.get("source", "scraping")
@@ -499,7 +554,7 @@ def main():
                     career = eval_result.get("career", "administrativo")
                     group = eval_result.get("group", "")
                     reason = eval_result.get("reason", "")
-                    logger.info("  ✓ [FLASH CONFIRMADO] [%s | %s]: %s", career, group, reason[:120])
+                    logger.info("  ✓ [REFINAMENTO CONFIRMADO] [%s | %s]: %s", career, group, reason[:120])
                     relevant_items.append({
                         **cand,
                         "reason": reason,
@@ -507,17 +562,17 @@ def main():
                         "group": group,
                     })
                 else:
-                    logger.info("  ✗ [FLASH FALSO POSITIVO]: %s", eval_result.get("reason", "")[:120])
+                    logger.info("  ✗ [REFINAMENTO DESCARTADO]: %s", eval_result.get("reason", "")[:120])
 
-        logger.info("Validação Flash concluída em %s", _elapsed(t_flash))
+        logger.info("Refinamento concluído em %s", _elapsed(t_refine))
     else:
-        logger.info("Nenhum candidato pré-aprovado na Triagem Lite; chamadas Flash dispensadas.")
+        logger.info("Nenhum candidato pré-aprovado na triagem; refinamento dispensado.")
 
     save_database(db)
     db_size_end = sum(1 for k in db if not k.startswith("_"))
 
     if len(relevant_items) > 1:
-        logger.info("Iniciando Etapa 3: Consolidação e unificação de grupos via Gemini Flash...")
+        logger.info("Iniciando Etapa 3: Consolidação e unificação de grupos...")
         consolidate_groups(relevant_items)
 
     _write_relevant_file(relevant_items, total_new, now_utc)

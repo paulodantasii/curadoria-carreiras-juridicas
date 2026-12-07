@@ -28,8 +28,10 @@ jobs:
 
       - name: Executar scraper / Run scraper
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+          AI_API_KEY_1: ${{ secrets.AI_API_KEY_1 }}
+          AI_API_KEY_2: ${{ secrets.AI_API_KEY_2 }}
+          AI_API_KEY_3: ${{ secrets.AI_API_KEY_3 }}
+          AI_API_KEY_4: ${{ secrets.AI_API_KEY_4 }}
         run: python scraper.py
 
       - name: Salvar logs como artifact / Upload logs as artifact

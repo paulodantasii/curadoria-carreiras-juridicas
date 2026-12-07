@@ -10,6 +10,7 @@ to plain `get_text()`.
 """
 import logging
 import re
+import threading
 from urllib.parse import (
     parse_qs,
     parse_qsl,
@@ -42,6 +43,18 @@ _CONTENT_CLASS_RE = re.compile(
 )
 _CONTENT_ID_RE = re.compile(r"(article|post|content|main|story)", re.I)
 _MIN_FALLBACK_LENGTH = 100  # Texto menor que isso provavelmente não é o miolo
+
+_domain_semaphores: dict[str, threading.Semaphore] = {}
+_domain_semaphores_lock = threading.Lock()
+
+
+def _get_domain_semaphore(url: str) -> threading.Semaphore:
+    """Retorna um semáforo por domínio para evitar requisições simultâneas ao mesmo portal"""
+    domain = urlparse(url).netloc.replace("www.", "").lower() or "_default"
+    with _domain_semaphores_lock:
+        if domain not in _domain_semaphores:
+            _domain_semaphores[domain] = threading.Semaphore(1)
+        return _domain_semaphores[domain]
 
 
 # Funções de URL / URL helpers
@@ -150,7 +163,8 @@ def extract_page(url: str, timeout: int = 20) -> tuple:
     Retorna (titulo, texto, error). error é "" em sucesso, "timeout" ou "403" em falhas conhecidas.
     """
     try:
-        resp = requests.get(url, timeout=timeout, headers=HEADERS)
+        with _get_domain_semaphore(url):
+            resp = requests.get(url, timeout=timeout, headers=HEADERS)
         resp.raise_for_status()
         html_content = resp.text
 

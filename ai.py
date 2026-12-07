@@ -1,117 +1,122 @@
-"""Módulo de integração com IA (Google Gemini) / AI Integration Module (Google Gemini)
+"""Módulo de integração com IA / AI Integration Module
 
-Implementa o funil de curadoria em camadas:
-- Etapa 1 (Triagem Ampla / Alto Recall): Gemini Flash Lite
-- Etapa 2 (Refinamento em Lotes de 2 a 3 notícias): Gemini Flash com Extended Thinking
-- Etapa 3 (Consolidação e Harmonização de Grupos): Gemini Flash com Extended Thinking
-- Gerenciamento de quotas com cascata automática de fallback
-- Controle proativo de taxa (RPM / Pacing)
+Implementa o funil de curadoria em camadas com pool multi-chaves:
+- Etapa 1 (Triagem Ampla / Alto Recall): API de Decisão (com fallback para modelo leve)
+- Etapa 2 (Refinamento em Lotes): modelos primários com thinking LOW e fallback leve
+- Etapa 3 (Consolidação de Grupos): modelos primários com thinking MEDIUM e fallback leve
+- Gerenciamento thread-safe de cotas por par (chave, modelo) e cascata de fallback
 """
 import json
 import logging
-import os
 import re
+import threading
 import time
 import unicodedata
 from typing import Any, Optional
 
 import requests
 
-from config import CAREER_LABELS
-from typesafe_client import TypeSafeClient
+from config import CAREER_LABELS, load_ai_api_keys
+from decision_client import DecisionClient
+from prompts import (
+    PROMPT_CONSOLIDATION,
+    PROMPT_REFINEMENT_BATCH,
+    PROMPT_TRIAGE_LITE,
+)
 
 logger = logging.getLogger(__name__)
 
-# Chave da API Google / Google API Key
-AI_API_KEY: str = os.environ.get("AI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
-GEMINI_API_BASE: str = "https://generativelanguage.googleapis.com/v1beta/models"
+GENERATION_API_BASE: str = "https://generativelanguage.googleapis.com/v1beta/models"
 
-# Filas de modelos para fallback em ordem de prioridade
-FLASH_MODELS: list[str] = [
+# Cascata de modelos: primários primeiro, modelo leve por último
+PRIMARY_MODELS: list[str] = [
+    "gemini-4-hydrogen",
     "gemini-3.8-flash",
-    "gemini-3.7-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash",
-    "gemini-3-flash-preview",
-    "gemini-flash-latest",
-    "gemini-2.5-flash",
 ]
-
-LITE_MODELS: list[str] = [
+FALLBACK_MODELS: list[str] = [
     "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-flash-lite-latest",
-    "gemini-2.5-flash-lite",
 ]
 
-# Intervalos mínimos entre requisições para respeitar os limites de RPM
-# 15 RPM = 4.0s (adotado 4.2s por margem de segurança)
-# 5 RPM  = 12.0s (adotado 12.5s por margem de segurança)
-RPM_INTERVALS: dict[str, float] = {
-    "lite": 4.2,
-    "flash": 12.5,
+# Intervalo mínimo (segundos) por par (chave, modelo) para respeitar RPM individual
+MODEL_RPM_INTERVALS: dict[str, float] = {
+    "gemini-4-hydrogen": 12.5,      # 5 RPM
+    "gemini-3.8-flash": 12.5,       # 5 RPM
+    "gemini-3.5-flash-lite": 4.2,   # 15 RPM
 }
 
-# Prompts refinados do Funil de Curadoria Jurídica
-from prompts import (
-    PROMPT_TRIAGE_LITE,
-    PROMPT_REFINEMENT_BATCH,
-    PROMPT_CONSOLIDATION,
-)
+MODEL_TIMEOUTS: dict[str, int] = {
+    "gemini-4-hydrogen": 90,
+    "gemini-3.8-flash": 90,
+    "gemini-3.5-flash-lite": 60,
+}
 
-# Aliases para compatibilidade legada
+THINKING_CAPABLE_MODELS: set[str] = {
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+}
+
+# Alias para compatibilidade legada
 PROMPT_RELEVANCE = PROMPT_REFINEMENT_BATCH
 
 
-class GeminiClient:
-    """Cliente gerenciador da API Gemini com rate limiting e fallback em cascata"""
+class AIClient:
+    """Cliente gerenciador de IA com pool multi-chaves, rate limiting por par e fallback em cascata"""
 
-    def __init__(self, api_key: Optional[str] = None) -> None:
-        self._api_key: Optional[str] = api_key
-        self.exhausted_models: set[str] = set()
-        self.last_call_times: dict[str, float] = {}
+    def __init__(
+        self,
+        api_keys: Optional[list[str]] = None,
+        api_key: Optional[str] = None,
+    ) -> None:
+        if api_key is not None:
+            self._api_keys: Optional[list[str]] = [api_key] if api_key else []
+        elif api_keys is not None:
+            self._api_keys = [k for k in api_keys if k]
+        else:
+            self._api_keys = None
+
+        self._lock = threading.Lock()
+        self.exhausted_pairs: set[tuple[int, str]] = set()
+        self.cooldown_until: dict[tuple[int, str], float] = {}
+        self.last_call_times: dict[tuple[int, str], float] = {}
+        self.consecutive_429: dict[tuple[int, str], int] = {}
+        self._rr_cursor: dict[str, int] = {}
 
     @property
-    def api_key(self) -> str:
-        if self._api_key:
-            return self._api_key
-        import ai
-        module_key = getattr(ai, "AI_API_KEY", None)
-        if module_key is not None and module_key == "":
-            return ""
-        return module_key or os.environ.get("AI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
+    def api_keys(self) -> list[str]:
+        if self._api_keys is not None:
+            return self._api_keys
+        return load_ai_api_keys()
 
-    @property
-    def last_call_time(self) -> float:
-        """Compatibilidade para monitoramento ou testes legados"""
-        if not self.last_call_times:
-            return 0.0
-        return max(self.last_call_times.values())
+    @staticmethod
+    def _is_daily_quota_error(err_text: str) -> bool:
+        lower = err_text.lower()
+        return any(
+            token in lower
+            for token in (
+                "perday",
+                "per day",
+                "daily",
+                "rpd",
+                "generaterequestsperday",
+                "quota_limit_value",
+            )
+        )
 
-    @last_call_time.setter
-    def last_call_time(self, val: float) -> None:
-        self.last_call_times["_global"] = val
-
-    def _wait_for_rate_limit(self, tier: str, model_name: str = "") -> None:
-        """Garante o espaçamento mínimo entre chamadas para respeitar o RPM individual de cada modelo"""
-        min_interval = RPM_INTERVALS.get(tier, 4.2)
-        key = model_name or tier
-        last_time = self.last_call_times.get(key, 0.0)
-        elapsed = time.time() - last_time
-        if elapsed < min_interval:
-            sleep_duration = min_interval - elapsed
-            time.sleep(sleep_duration)
-
-    def _build_payload(self, system_prompt: str, user_content: str, enable_thinking: bool, model_name: str) -> dict[str, Any]:
-        """Monta o payload JSON compatível com a API Gemini v1beta"""
+    def _build_payload(
+        self,
+        system_prompt: str,
+        user_content: str,
+        thinking_level: Optional[str],
+        model_name: str,
+    ) -> dict[str, Any]:
+        """Monta o payload JSON para o endpoint de geração"""
         generation_config: dict[str, Any] = {
             "temperature": 0.2,
             "responseMimeType": "application/json",
         }
 
-        # Extended Thinking apenas para modelos Flash que não sejam Lite
-        if enable_thinking and "flash" in model_name and "lite" not in model_name:
-            generation_config["thinkingConfig"] = {"thinkingBudget": -1}
+        if thinking_level and model_name in THINKING_CAPABLE_MODELS:
+            generation_config["thinkingConfig"] = {"thinkingLevel": thinking_level.upper()}
 
         payload: dict[str, Any] = {
             "contents": [
@@ -131,13 +136,12 @@ class GeminiClient:
         return payload
 
     def _extract_content(self, data: dict[str, Any]) -> str:
-        """Extrai o texto da resposta filtrando partes de pensamento (Extended Thinking)"""
+        """Extrai o texto da resposta filtrando partes internas de raciocínio"""
         candidates = data.get("candidates", [])
         if not candidates:
             return ""
 
         parts = candidates[0].get("content", {}).get("parts", [])
-        # Filtra pensamentos intermediários para pegar apenas a resposta JSON final
         text_parts = [
             p.get("text", "")
             for p in parts
@@ -145,90 +149,206 @@ class GeminiClient:
         ]
         return "".join(text_parts).strip()
 
-    def generate(self, tier: str, system_prompt: str, user_content: str, enable_thinking: bool = True) -> str:
-        """Executa a chamada à API Gemini com rotação de modelos e cascata de fallback"""
-        if not self.api_key:
-            logger.error("AI_API_KEY não configurada no ambiente.")
+    def _candidate_keys_for_model(self, model_name: str, total_keys: int) -> list[int]:
+        """Retorna índices de chaves elegíveis em ordem round-robin para o modelo"""
+        with self._lock:
+            now = time.time()
+            start = self._rr_cursor.get(model_name, 0) % total_keys
+            ordered = [(start + offset) % total_keys for offset in range(total_keys)]
+            eligible = [
+                idx
+                for idx in ordered
+                if (idx, model_name) not in self.exhausted_pairs
+                and self.cooldown_until.get((idx, model_name), 0.0) <= now
+            ]
+            if eligible:
+                self._rr_cursor[model_name] = (eligible[0] + 1) % total_keys
+            return eligible
+
+    def _reserve_rate_limit_slot(self, key_idx: int, model_name: str) -> None:
+        """Reserva o próximo slot temporal do par (chave, modelo) e aguarda fora do lock"""
+        min_interval = MODEL_RPM_INTERVALS.get(model_name, 12.5)
+        pair = (key_idx, model_name)
+        sleep_duration = 0.0
+
+        with self._lock:
+            now = time.time()
+            last_time = self.last_call_times.get(pair, 0.0)
+            target_time = max(now, last_time + min_interval)
+            self.last_call_times[pair] = target_time
+            sleep_duration = target_time - now
+
+        if sleep_duration > 0:
+            time.sleep(sleep_duration)
+
+    def _mark_exhausted(self, key_idx: int, model_name: str) -> None:
+        with self._lock:
+            self.exhausted_pairs.add((key_idx, model_name))
+
+    def _mark_cooldown(self, key_idx: int, model_name: str, seconds: float) -> None:
+        with self._lock:
+            pair = (key_idx, model_name)
+            self.cooldown_until[pair] = max(
+                self.cooldown_until.get(pair, 0.0),
+                time.time() + seconds,
+            )
+
+    def _record_429(self, key_idx: int, model_name: str, err_text: str) -> bool:
+        """Registra erro 429; retorna True se o par foi esgotado na sessão"""
+        with self._lock:
+            pair = (key_idx, model_name)
+            count = self.consecutive_429.get(pair, 0) + 1
+            self.consecutive_429[pair] = count
+            if self._is_daily_quota_error(err_text) or count >= 2:
+                self.exhausted_pairs.add(pair)
+                return True
+            self.cooldown_until[pair] = max(
+                self.cooldown_until.get(pair, 0.0),
+                time.time() + 60.0,
+            )
+            return False
+
+    def _record_success(self, key_idx: int, model_name: str) -> None:
+        with self._lock:
+            self.consecutive_429[(key_idx, model_name)] = 0
+
+    def generate(
+        self,
+        tier: str = "primary",
+        system_prompt: str = "",
+        user_content: str = "",
+        thinking_level: Optional[str] = "LOW",
+    ) -> str:
+        """Executa a chamada à API com rotação de chaves e cascata de modelos"""
+        keys = self.api_keys
+        if not keys:
+            logger.error("Nenhuma chave de API configurada (AI_API_KEY_1..4).")
             return ""
 
-        # Define a fila de modelos conforme o tier e a política de fallback
-        if tier == "flash":
-            # Tenta a cadeia Flash; se todos esgotarem, degrada para a cadeia Lite
-            model_queue = [m for m in FLASH_MODELS if m not in self.exhausted_models]
-            if not model_queue:
-                logger.warning("Todos os modelos Flash esgotaram cotas. Ativando fallback de emergência para Flash Lite.")
-                model_queue = [m for m in LITE_MODELS if m not in self.exhausted_models]
+        if tier in ("primary", "flash"):
+            models_to_try = PRIMARY_MODELS + FALLBACK_MODELS
         else:
-            model_queue = [m for m in LITE_MODELS if m not in self.exhausted_models]
+            models_to_try = list(FALLBACK_MODELS)
 
-        if not model_queue:
-            logger.error("Todos os modelos configurados na cascata estão com cotas esgotadas nesta sessão.")
-            return ""
+        for model_name in models_to_try:
+            candidate_indices = self._candidate_keys_for_model(model_name, len(keys))
+            if not candidate_indices:
+                continue
 
-        for model_name in model_queue:
-            url = f"{GEMINI_API_BASE}/{model_name}:generateContent?key={self.api_key}"
-            current_tier = "lite" if "lite" in model_name else "flash"
-            use_thinking = enable_thinking and (current_tier == "flash")
+            url = f"{GENERATION_API_BASE}/{model_name}:generateContent"
+            timeout = MODEL_TIMEOUTS.get(model_name, 60)
 
-            for attempt in range(2):
-                self._wait_for_rate_limit(current_tier, model_name)
-                payload = self._build_payload(system_prompt, user_content, use_thinking, model_name)
+            for key_idx in candidate_indices:
+                api_key = keys[key_idx]
+                headers = {
+                    "x-goog-api-key": api_key,
+                    "Content-Type": "application/json",
+                }
+                current_thinking = thinking_level if model_name in THINKING_CAPABLE_MODELS else None
 
-                try:
-                    resp = requests.post(url, json=payload, timeout=60)
-                    self.last_call_times[model_name] = time.time()
+                for attempt in range(2):
+                    self._reserve_rate_limit_slot(key_idx, model_name)
+                    payload = self._build_payload(system_prompt, user_content, current_thinking, model_name)
 
-                    if resp.status_code == 200:
-                        content = self._extract_content(resp.json())
-                        if content:
-                            return content
-                        logger.warning("Modelo %s retornou resposta vazia na tentativa %d/2.", model_name, attempt + 1)
-                        continue
+                    try:
+                        resp = requests.post(url, headers=headers, json=payload, timeout=timeout)
 
-                    # Erro 400: Parâmetro inválido (ex: thinkingConfig não suportado no modelo)
-                    if resp.status_code == 400:
-                        err_text = resp.text
-                        if "thinkingConfig" in err_text or "thinking" in err_text:
-                            logger.warning("Modelo %s não suporta thinkingConfig. Desativando thinking e retentando...", model_name)
-                            use_thinking = False
+                        if resp.status_code == 200:
+                            content = self._extract_content(resp.json())
+                            if content:
+                                self._record_success(key_idx, model_name)
+                                return content
+                            logger.warning(
+                                "[IA] Modelo %s (chave #%d) retornou resposta vazia (%d/2).",
+                                model_name,
+                                key_idx + 1,
+                                attempt + 1,
+                            )
                             continue
-                        logger.error("Requisição inválida (HTTP 400) para %s: %s", model_name, err_text[:300])
-                        self.exhausted_models.add(model_name)
-                        break
 
-                    # Erro 429: Cota esgotada ou Too Many Requests
-                    if resp.status_code == 429:
-                        logger.warning("Modelo %s atingiu limite de cota (HTTP 429). Alternando para próximo da fila.", model_name)
-                        self.exhausted_models.add(model_name)
-                        break
+                        if resp.status_code == 400:
+                            err_text = resp.text
+                            if any(tok in err_text for tok in ("thinkingConfig", "thinkingLevel", "thinking")):
+                                if current_thinking is not None:
+                                    logger.warning(
+                                        "[IA] Modelo %s não aceitou thinkingLevel=%s. Retentando sem thinking...",
+                                        model_name,
+                                        current_thinking,
+                                    )
+                                    current_thinking = None
+                                    continue
+                            logger.error(
+                                "[IA] Requisição inválida (HTTP 400) em %s (chave #%d): %s",
+                                model_name,
+                                key_idx + 1,
+                                err_text[:300],
+                            )
+                            self._mark_exhausted(key_idx, model_name)
+                            break
 
-                    # Erros 5xx: Instabilidade temporária da API (ex: HTTP 503 Model Overloaded)
-                    # Pula imediatamente para o próximo modelo neste lote, sem insistir;
-                    # mas mantém o modelo na fila para tentar novamente nos próximos lotes.
-                    if resp.status_code >= 500:
-                        logger.warning(
-                            "Instabilidade na API Google (%s - HTTP %d). Pulando para o próximo modelo neste lote...",
+                        if resp.status_code in (401, 403):
+                            logger.error(
+                                "[IA] Chave #%d não autorizada (HTTP %d) para %s.",
+                                key_idx + 1,
+                                resp.status_code,
+                                model_name,
+                            )
+                            self._mark_exhausted(key_idx, model_name)
+                            break
+
+                        if resp.status_code == 429:
+                            exhausted = self._record_429(key_idx, model_name, resp.text)
+                            if exhausted:
+                                logger.warning(
+                                    "[IA] Cota esgotada em %s (chave #%d - HTTP 429). Alternando.",
+                                    model_name,
+                                    key_idx + 1,
+                                )
+                            else:
+                                logger.warning(
+                                    "[IA] Limite temporário em %s (chave #%d - HTTP 429). Cooldown de 60s e rotacionando.",
+                                    model_name,
+                                    key_idx + 1,
+                                )
+                            break
+
+                        if resp.status_code >= 500:
+                            logger.warning(
+                                "[IA] Indisponibilidade em %s (chave #%d - HTTP %d). Cooldown de 20s e rotacionando...",
+                                model_name,
+                                key_idx + 1,
+                                resp.status_code,
+                            )
+                            self._mark_cooldown(key_idx, model_name, 20.0)
+                            break
+
+                        logger.error(
+                            "[IA] Erro inesperado em %s (chave #%d) [HTTP %d]: %s",
                             model_name,
+                            key_idx + 1,
                             resp.status_code,
+                            resp.text[:300],
                         )
                         break
 
-                    logger.error("Erro inesperado em %s [HTTP %d]: %s", model_name, resp.status_code, resp.text[:300])
+                    except requests.exceptions.RequestException as e:
+                        logger.warning(
+                            "[IA] Falha de rede em %s (chave #%d, tentativa %d/2): %s",
+                            model_name,
+                            key_idx + 1,
+                            attempt + 1,
+                            e,
+                        )
+                        if attempt == 0:
+                            time.sleep(1.5)
 
-                except requests.exceptions.RequestException as e:
-                    logger.warning("Falha de rede ao chamar %s (tentativa %d/2): %s", model_name, attempt + 1, e)
-                    time.sleep(2)
-
-            # Se o modelo falhou e foi marcado como esgotado, o loop avança para o próximo modelo da fila
-            if model_name in self.exhausted_models:
-                continue
-
+        logger.error("[IA] Todos os modelos e chaves da cascata falharam ou estão em cooldown.")
         return ""
 
 
-# Instância única compartilhada na execução / Shared client instance
-gemini_client = GeminiClient()
-typesafe_client = TypeSafeClient()
+# Instâncias compartilhadas na execução / Shared client instances
+ai_client = AIClient()
+decision_client = DecisionClient()
 
 
 def normalize_group(g: str) -> str:
@@ -274,29 +394,38 @@ def _validate_evaluation(data: Any) -> dict[str, Any]:
     return result
 
 
-def call_ai_api(system_prompt: str, user_content: str, tier: str = "lite", enable_thinking: bool = False) -> str:
-    """Função central de chamada à IA com fallback de modelos"""
-    return gemini_client.generate(tier=tier, system_prompt=system_prompt, user_content=user_content, enable_thinking=enable_thinking)
+def call_ai_api(
+    system_prompt: str,
+    user_content: str,
+    tier: str = "primary",
+    thinking_level: Optional[str] = "LOW",
+) -> str:
+    """Função central de chamada à IA com rotação de chaves e fallback de modelos"""
+    return ai_client.generate(
+        tier=tier,
+        system_prompt=system_prompt,
+        user_content=user_content,
+        thinking_level=thinking_level,
+    )
 
 
 def triage_item(url: str, title: str, text: str, item_metadata: Optional[dict[str, Any]] = None) -> bool:
-    """Etapa 1: Triagem de alto recall com TypeSafe Jev (System One) com fallback defensivo"""
+    """Etapa 1: Triagem de alto recall via API de Decisão com fallback defensivo"""
     if not text or len(text) < 50:
         return False
 
-    if typesafe_client.api_key:
+    if decision_client.api_keys:
         try:
-            res = typesafe_client.triage(title, text)
+            res = decision_client.triage(title, text)
             is_rel = bool(res.get("relevant", False))
             if is_rel and item_metadata is not None:
                 item_metadata["career"] = res.get("career")
                 item_metadata["stage"] = res.get("stage")
             return is_rel
         except Exception as e:
-            logger.warning("Falha na triagem do Jev para %s: %s. Aplicando fail-open.", url, e)
-            return True
+            logger.warning("[TRIAGEM] Falha na API de Decisão para %s: %s. Tentando fallback leve.", url, e)
 
-    if not gemini_client.api_key:
+    if not ai_client.api_keys:
         return False
 
     snippet = text[:2000]
@@ -304,12 +433,12 @@ def triage_item(url: str, title: str, text: str, item_metadata: Optional[dict[st
     response = call_ai_api(
         system_prompt=PROMPT_TRIAGE_LITE,
         user_content=content,
-        tier="lite",
-        enable_thinking=False,
+        tier="fallback",
+        thinking_level=None,
     )
 
     if not response:
-        logger.warning("Triagem sem resposta da IA para %s. Mantendo como potencialmente relevante por segurança.", url)
+        logger.warning("[TRIAGEM] Sem resposta da IA para %s. Mantendo como potencialmente relevante por segurança.", url)
         return True
 
     cleaned = _clean_json_string(response)
@@ -318,7 +447,7 @@ def triage_item(url: str, title: str, text: str, item_metadata: Optional[dict[st
         if isinstance(data, dict):
             return bool(data.get("relevant", False))
     except Exception:
-        logger.warning("Resposta inválida na triagem para %s: %s. Mantendo no funil.", url, cleaned[:100])
+        logger.warning("[TRIAGEM] Resposta inválida para %s: %s. Mantendo no funil.", url, cleaned[:100])
         return True
 
     return False
@@ -332,7 +461,7 @@ def _evaluate_single_fallback(item: dict[str, Any]) -> dict[str, Any]:
     content = f"URL: {url}\nTítulo: {title}\n\nTexto:\n{text}"
 
     prompt_single = PROMPT_REFINEMENT_BATCH + "\nAvalie este item único e responda com array contendo apenas 1 objeto JSON [ { ... } ]."
-    response = call_ai_api(prompt_single, content, tier="lite", enable_thinking=False)
+    response = call_ai_api(prompt_single, content, tier="primary", thinking_level="LOW")
     if not response:
         return {"relevant": False, "reason": "empty response from AI in single fallback"}
 
@@ -344,16 +473,16 @@ def _evaluate_single_fallback(item: dict[str, Any]) -> dict[str, Any]:
         if isinstance(data, dict):
             return _validate_evaluation(data)
     except Exception as e:
-        logger.warning("Falha no fallback individual para %s: %s", url, e)
+        logger.warning("[REFINAMENTO] Falha no fallback individual para %s: %s", url, e)
 
     return {"relevant": False, "reason": "error parsing single fallback"}
 
 
 def evaluate_batch(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Etapa 2: Validação analítica e geração de resumo/grupo em lote via Gemini Flash Lite (15 RPM / 500 RPD)"""
+    """Etapa 2: Validação analítica e geração de resumo/grupo em lote"""
     if not items:
         return []
-    if not gemini_client.api_key:
+    if not ai_client.api_keys:
         return [{"relevant": False, "reason": "AI_API_KEY not configured"} for _ in items]
 
     batch_payload = []
@@ -383,12 +512,12 @@ def evaluate_batch(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     response = call_ai_api(
         system_prompt=PROMPT_REFINEMENT_BATCH,
         user_content=user_content,
-        tier="lite",
-        enable_thinking=False,
+        tier="primary",
+        thinking_level="LOW",
     )
 
     if not response:
-        logger.warning("Lote de %d itens sem resposta da IA Lite. Acionando fallback individual.", len(valid_indices))
+        logger.warning("[REFINAMENTO] Lote de %d itens sem resposta da IA. Acionando fallback individual.", len(valid_indices))
         for idx in valid_indices:
             results[idx] = _evaluate_single_fallback(items[idx])
         return [r for r in results if r is not None]
@@ -412,7 +541,7 @@ def evaluate_batch(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     results[idx] = {"relevant": False, "reason": "missing from batch response"}
             return [r for r in results if r is not None]
     except Exception as e:
-        logger.warning("Erro ao parsear resposta em lote: %s. Acionando fallback individual.", e)
+        logger.warning("[REFINAMENTO] Erro ao parsear resposta em lote: %s. Acionando fallback individual.", e)
 
     for idx in valid_indices:
         results[idx] = _evaluate_single_fallback(items[idx])
@@ -421,13 +550,13 @@ def evaluate_batch(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def evaluate_relevance(url: str, title: str, text: str) -> dict[str, Any]:
     """Avaliação de relevância de um único item (compatibilidade com chamadas individuais e testes)"""
-    if not gemini_client.api_key:
+    if not ai_client.api_keys:
         return {"relevant": False, "reason": "AI_API_KEY not configured"}
     if not text or len(text) < 50:
         return {"relevant": False, "reason": "insufficient text"}
 
     content = f"URL: {url}\nTítulo: {title}\n\nTexto:\n{text}"
-    response = call_ai_api(PROMPT_REFINEMENT_BATCH, content, tier="lite", enable_thinking=False)
+    response = call_ai_api(PROMPT_REFINEMENT_BATCH, content, tier="primary", thinking_level="LOW")
     if not response:
         return {"relevant": False, "reason": "empty response from AI"}
 
@@ -446,7 +575,7 @@ def evaluate_relevance(url: str, title: str, text: str) -> dict[str, Any]:
 
 def consolidate_groups(relevant_items: list[dict[str, Any]]) -> None:
     """Etapa 3: Consolida e unifica identificadores de grupo de itens do mesmo certame"""
-    if not gemini_client.api_key or len(relevant_items) <= 1:
+    if not ai_client.api_keys or len(relevant_items) <= 1:
         return
 
     items_to_send = [
@@ -463,12 +592,12 @@ def consolidate_groups(relevant_items: list[dict[str, Any]]) -> None:
     response = call_ai_api(
         system_prompt=PROMPT_CONSOLIDATION,
         user_content=content,
-        tier="lite",
-        enable_thinking=False,
+        tier="primary",
+        thinking_level="MEDIUM",
     )
 
     if not response:
-        logger.warning("Falha na consolidação de grupos: sem resposta da IA.")
+        logger.warning("[CONSOLIDAÇÃO] Falha na consolidação de grupos: sem resposta da IA.")
         return
 
     cleaned = _clean_json_string(response)
