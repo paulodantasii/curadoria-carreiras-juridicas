@@ -1,8 +1,8 @@
 name: Executar o processo completo
 
 on:
-  schedule:
-    - cron: "0 4 * * *"  # 1h de Brasília (UTC-3) / 1am Brasília time (UTC-3)
+  # schedule:
+  #   - cron: "0 4 * * *"  # 1h de Brasília (UTC-3) / 1am Brasília time (UTC-3)
   workflow_dispatch:  # Permite execução manual / Allows manual execution
 
 jobs:
