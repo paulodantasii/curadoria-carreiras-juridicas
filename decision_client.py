@@ -245,8 +245,8 @@ class DecisionClient:
                     "Procurador, Advogado, Analista/Técnico Judiciário, Cartórios, Residência Jurídica)?"
                 ),
                 "criteria": {
-                    "true": "Há cargos ou vagas para a área jurídica ou graduados em Direito (mesmo em concurso misto)",
-                    "false": "Não há nenhum cargo ou vaga para Direito",
+                    "true_description": "Há cargos ou vagas para a área jurídica ou graduados em Direito (mesmo em concurso misto)",
+                    "false_description": "Não há nenhum cargo ou vaga para Direito",
                 },
             },
             "is_exclusive_non_legal": {
@@ -256,8 +256,8 @@ class DecisionClient:
                     "(ex: apenas saúde, educação/professores, operacionais, limpeza, obras, trânsito)?"
                 ),
                 "criteria": {
-                    "true": "Todas as vagas são exclusivamente para áreas não-jurídicas, sem nenhuma vaga jurídica",
-                    "false": "Há vagas jurídicas ou o certame não é restrito a outras áreas",
+                    "true_description": "Todas as vagas são exclusivamente para áreas não-jurídicas, sem nenhuma vaga jurídica",
+                    "false_description": "Há vagas jurídicas ou o certame não é restrito a outras áreas",
                 },
             },
             "is_only_legislative_citation": {
@@ -267,8 +267,8 @@ class DecisionClient:
                     "sem ofertar vagas para cargos da área de Direito?"
                 ),
                 "criteria": {
-                    "true": "Apenas cita legislação como fundamentação legal, sem ofertar cargos para Direito",
-                    "false": "Oferta vagas ou oportunidades reais para a área jurídica",
+                    "true_description": "Apenas cita legislação como fundamentação legal, sem ofertar cargos para Direito",
+                    "false_description": "Oferta vagas ou oportunidades reais para a área jurídica",
                 },
             },
             "career": {
@@ -317,8 +317,8 @@ class DecisionClient:
                     "para quem tem formação em Direito (exige Bacharelado em Direito, OAB ou Residência Jurídica)?"
                 ),
                 "criteria": {
-                    "true": "Sim, há requisito expresso ou cargo privativo da área de Direito",
-                    "false": "Não há menção a exigência de formação jurídica",
+                    "true_description": "Sim, há requisito expresso ou cargo privativo da área de Direito",
+                    "false_description": "Não há menção a exigência de formação jurídica",
                 },
             },
             "is_purely_non_legal": {
@@ -328,8 +328,8 @@ class DecisionClient:
                     "(ex: médicos, enfermagem, professores, engenheiros, técnicos operacionais)?"
                 ),
                 "criteria": {
-                    "true": "Refere-se unicamente a cargos sem relação com Direito",
-                    "false": "Contém cargo ou requisito jurídico",
+                    "true_description": "Refere-se unicamente a cargos sem relação com Direito",
+                    "false_description": "Contém cargo ou requisito jurídico",
                 },
             },
         }

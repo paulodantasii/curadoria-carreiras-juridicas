@@ -636,14 +636,14 @@ def main():
     logger.info("Links removidos:  %d", len(removed_links))
     logger.info("Base: %d → %d URLs", db_size_start, db_size_end)
     logger.info(
-        "Triagem Lite:   %d candidatos | %d descartados | %d bloqueados | %d cooldown | %d timeouts/erros",
+        "Triagem:        %d candidatos | %d descartados | %d bloqueados | %d cooldown | %d timeouts/erros",
         results_count.get("candidate", 0),
         results_count.get("discarded", 0),
         results_count.get("blocked", 0),
         results_count.get("cooldown", 0),
         results_count.get("timeout", 0) + results_count.get("error", 0) + results_count.get("403", 0),
     )
-    logger.info("Validação Flash: %d confirmados relevantes de %d pré-selecionados", len(relevant_items), len(candidate_items))
+    logger.info("Refinamento:     %d confirmados relevantes de %d pré-selecionados", len(relevant_items), len(candidate_items))
     logger.info("Grupos finais:   %d grupo(s)", len(groups))
     logger.info("Relatório:       %s", REPORT_URL)
     logger.info("=" * 60)

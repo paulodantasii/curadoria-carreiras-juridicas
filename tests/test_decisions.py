@@ -159,3 +159,15 @@ class TestDecisionClient:
         assert result["career"] == "none"
         assert result["deep_probed"] is True
         assert mock_call.call_count == 2
+
+    def test_primary_noul_questions_use_valid_criteria_keys(self):
+        client = DecisionClient(api_keys=["test-key"])
+        questions = client._build_primary_questions()
+        noul_questions = [q for q in questions.values() if q.get("type") == "noul"]
+        assert len(noul_questions) == 3
+        for q in noul_questions:
+            criteria = q["criteria"]
+            assert "true_description" in criteria
+            assert "false_description" in criteria
+            assert "true" not in criteria
+            assert "false" not in criteria
